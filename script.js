@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
   const canvas = document.getElementById("treeCanvas");
@@ -10,7 +11,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const button = document.getElementById("beginBtn");
 
-//Background bday music
+  // Scroll to Explore button
+  const scrollExploreBtn = document.getElementById("scrollExploreBtn");
+  const memoriesSection = document.getElementById("memories");
+
+  if (scrollExploreBtn && memoriesSection) {
+    scrollExploreBtn.addEventListener("click", function () {
+      memoriesSection.scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  }
+
+  // Background birthday music
   const music = new Audio("birthday-instrumental.mp3.mp3");
   music.loop = true;
   music.volume = 0.5;
@@ -57,8 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
         x = Math.random() * 2 - 1;
         y = Math.random() * 2 - 1;
       } while (
-        Math.pow(x*x + y*y - 1, 3) -
-        x*x*y*y*y > 0
+        Math.pow(x * x + y * y - 1, 3) -
+        x * x * y * y * y > 0
       );
 
       flowers.push({
@@ -111,14 +124,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Calculate the growing point on the curved branch
     const curveX =
-      (1-t)*(1-t)*x +
-      2*(1-t)*t*controlX +
-      t*t*endX;
+      (1 - t) * (1 - t) * x +
+      2 * (1 - t) * t * controlX +
+      t * t * endX;
 
     const curveY =
-      (1-t)*(1-t)*y +
-      2*(1-t)*t*controlY +
-      t*t*endY;
+      (1 - t) * (1 - t) * y +
+      2 * (1 - t) * t * controlY +
+      t * t * endY;
 
     const subControlX = x + (controlX - x) * t;
     const subControlY = y + (controlY - y) * t;
@@ -289,32 +302,32 @@ document.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(animate);
   }
 
-// Birthday button
-if (button) {
-  button.addEventListener("click", function () {
+  // Birthday button
+  if (button) {
+    button.addEventListener("click", function () {
 
-    startTree();
+      startTree();
 
-    // Start music when the button is clicked
-    if (!musicStarted) {
+      // Start music when the button is clicked
+      if (!musicStarted) {
 
-      musicStarted = true;
+        musicStarted = true;
 
-      music.play().then(function () {
+        music.play().then(function () {
 
-        console.log("Birthday music started!");
+          console.log("Birthday music started!");
 
-      }).catch(function (error) {
+        }).catch(function (error) {
 
-        musicStarted = false;
-        console.error("Music playback failed:", error);
+          musicStarted = false;
+          console.error("Music playback failed:", error);
 
-      });
+        });
 
-    }
+      }
 
-  });
-}
+    });
+  }
 
   // Show sections when scrolling
   const observer = new IntersectionObserver(
@@ -348,4 +361,4 @@ if (button) {
   }
 
 });
- 
+
