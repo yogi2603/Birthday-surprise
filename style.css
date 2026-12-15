@@ -1,4 +1,3 @@
-
 :root {
   --bg: #08090d;
   --panel: #101219;
@@ -689,6 +688,7 @@ body {
   border-radius: 50%;
   background:
     radial-gradient(circle at 25% 50%, #ff8dbb 0 5px, transparent 6px),
+    radial-gradient(circle at 50% 35%, #ff8dbb 0 5px, transparent 6px),
     radial-gradient(circle at 73% 45%, #ff8dbb 0 5px, transparent 6px),
     linear-gradient(180deg, #fff9fb, #f5dce7);
   box-shadow: 0 3px 8px rgba(0,0,0,.1), inset 0 -3px 5px rgba(224,161,187,.2);
