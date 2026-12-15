@@ -734,7 +734,7 @@ body {
     inset 0 -3px 5px rgba(224, 161, 187, 0.2);
 }
 
-/* Candles and flames */
+/* Candles */
 
 .cake-placeholder span {
   position: absolute;
@@ -750,27 +750,8 @@ body {
   height: 55px;
 
   font-size: 0;
-  color: transparent;
 
   background:
-    radial-gradient(
-      ellipse at 50% 12%,
-      #fff3a6 0 3px,
-      #ffad50 4px,
-      transparent 7px
-    ),
-    radial-gradient(
-      ellipse at 24% 12%,
-      #fff3a6 0 3px,
-      #ffad50 4px,
-      transparent 7px
-    ),
-    radial-gradient(
-      ellipse at 76% 12%,
-      #fff3a6 0 3px,
-      #ffad50 4px,
-      transparent 7px
-    ),
     linear-gradient(
       90deg,
       transparent 22%,
@@ -782,105 +763,98 @@ body {
       transparent 78%
     );
 
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%;
-
   background-repeat: no-repeat;
-
-  background-position:
-    center top,
-    center top,
-    center top,
-    center top;
-
-  animation: candleGlow 1.5s ease-in-out infinite alternate;
 }
 
-/* Strawberries on the cake */
-
-.cake-placeholder span::before,
-.cake-placeholder span::after {
-  content: "♥";
-
-  position: absolute;
-  top: 44px;
-
-  color: #ed6b91;
-  font-size: 17px;
-
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
+/* Flames positioned directly above each candle */
 
 .cake-placeholder span::before {
-  left: 35px;
-  transform: rotate(-15deg);
+  content: "";
+
+  position: absolute;
+  top: -17px;
+  left: 22%;
+
+  width: 9px;
+  height: 15px;
+
+  background: #ffbd59;
+  border-radius: 50% 50% 50% 50%;
+
+  box-shadow: 36px 0 #ffbd59, 72px 0 #ffbd59;
+
+  transform: translateX(-1px);
+  animation: flameFlicker 0.5s ease-in-out infinite alternate;
 }
 
 .cake-placeholder span::after {
-  right: 35px;
-  transform: rotate(15deg);
+  content: "";
+
+  position: absolute;
+  top: -13px;
+  left: calc(22% + 3px);
+
+  width: 4px;
+  height: 9px;
+
+  background: #fff2b0;
+  border-radius: 50%;
+
+  box-shadow: 36px 0 #fff2b0, 72px 0 #fff2b0;
+
+  animation: flameFlicker 0.5s ease-in-out infinite alternate;
 }
 
-/* Candle glow */
+/* Flame animation */
 
-@keyframes candleGlow {
+@keyframes flameFlicker {
   from {
-    filter: brightness(1);
+    transform: scale(0.9) rotate(-4deg);
+    opacity: 0.85;
   }
 
   to {
-    filter: brightness(1.15);
+    transform: scale(1.1) rotate(4deg);
+    opacity: 1;
   }
 }
 
-/* Candle flames disappear */
+/* Candles after being blown out */
 
-.cake-placeholder.candles-blown-out span {
-  background:
-    linear-gradient(
-      90deg,
-      transparent 22%,
-      #ff9ac8 22% 26%,
-      transparent 26% 48%,
-      #f4e6a8 48% 52%,
-      transparent 52% 74%,
-      #ff9ac8 74% 78%,
-      transparent 78%
-    );
-
-  animation: none;
+.cake-placeholder.candles-blown-out span::before,
+.cake-placeholder.candles-blown-out span::after {
+  display: none;
 }
 
 /* Smoke wisps */
 
-.cake-placeholder.candles-blown-out span::before,
-.cake-placeholder.candles-blown-out span::after {
-  content: "";
+.cake-placeholder.candles-blown-out span {
+  animation: smokeRise 1.4s ease-out;
+}
 
-  position: absolute;
-  top: -8px;
+.cake-placeholder.candles-blown-out span::before {
+  display: block;
 
-  width: 13px;
-  height: 27px;
+  top: -12px;
+  left: 22%;
 
+  width: 12px;
+  height: 22px;
+
+  background: transparent;
   border: 2px solid rgba(220, 215, 225, 0.65);
   border-bottom: 0;
   border-left: 0;
   border-radius: 50%;
 
+  box-shadow: 36px 0 rgba(220, 215, 225, 0.65),
+              72px 0 rgba(220, 215, 225, 0.65);
+
   animation: smokeRise 1.4s ease-out forwards;
 }
 
-.cake-placeholder.candles-blown-out span::before {
-  left: 32px;
-}
-
 .cake-placeholder.candles-blown-out span::after {
-  right: 32px;
-  animation-delay: 0.15s;
+  display: none;
 }
 
 @keyframes smokeRise {
@@ -899,7 +873,7 @@ body {
   }
 }
 
-/* Sparkles around the cake */
+/* Cake sparkle effect */
 
 .cake-placeholder.candles-blown-out {
   animation: cakeSparkle 1s ease-out;
