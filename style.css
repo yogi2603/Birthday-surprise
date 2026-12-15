@@ -452,16 +452,22 @@ body {
   color: #c0bdc7;
 }
 
-.signoff {
-  margin-bottom: 0;
+/* Sign-off spacing fix */
 
-  font: 11px var(--mono);
+.signoff {
+  display: block;
+  position: relative;
+  margin: 30px 0 0;
+  padding-bottom: 10px;
+
+  font: 11px/2 var(--mono);
   letter-spacing: 0.04em;
-  line-height: 1.8;
   color: #9999a5;
 }
 
 .signoff span {
+  display: block;
+  margin-top: 6px;
   color: #ff9ac8;
 }
 
@@ -470,14 +476,9 @@ body {
 ========================= */
 
 .chopper-link {
-  display: block;
-  width: fit-content;
-
-  margin: 30px auto 0;
-
+  display: inline-block;
   position: relative;
-  clear: both;
-
+  margin: 25px auto 0;
   text-decoration: none;
 }
 
@@ -590,11 +591,6 @@ body {
 
   .note-card {
     padding: 55px 8%;
-  }
-
-  .chopper-link {
-    max-width: 100%;
-    text-align: center;
   }
 
   .footer {
