@@ -349,14 +349,16 @@ body {
 ========================= */
 
 .memory-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  justify-content: center;
 
   gap: 16px;
   margin-top: 65px;
 }
 
 .memory-card {
+  width: 100%;
+  max-width: 650px;
   min-height: 245px;
   padding: 25px;
 
@@ -556,7 +558,6 @@ body {
   }
 
   .memory-grid {
-    grid-template-columns: 1fr;
     margin-top: 42px;
   }
 
