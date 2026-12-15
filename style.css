@@ -317,8 +317,6 @@ body {
   max-width: 600px;
 }
 
-/* Heading and second scroll button */
-
 .memories-header {
   display: flex;
   align-items: center;
@@ -458,8 +456,6 @@ body {
   font: 16px/2 var(--serif);
   color: #c0bdc7;
 }
-
-/* Sign-off spacing fix */
 
 .signoff {
   display: block;
@@ -604,6 +600,10 @@ body {
   display: inline-block;
 }
 
+/* =========================
+   BIRTHDAY CAKE AREA
+========================= */
+
 .birthday-cake-area {
   width: 100%;
   max-width: 600px;
@@ -642,30 +642,290 @@ body {
   color: #9999a5;
 }
 
+/* =========================
+   CSS STRAWBERRY BIRTHDAY CAKE
+========================= */
+
 .cake-placeholder {
-  width: 150px;
-  height: 130px;
+  position: relative;
+
+  width: 230px;
+  height: 185px;
   margin: 5px auto 25px;
 
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
 
   border-radius: 50%;
+
   background: radial-gradient(
-    circle,
-    rgba(255, 154, 200, 0.1),
+    ellipse,
+    rgba(255, 154, 200, 0.12),
     transparent 70%
   );
+
+  isolation: isolate;
 }
 
+/* Cake body */
+
+.cake-placeholder::before {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 175px;
+  height: 75px;
+
+  border-radius: 12px 12px 19px 19px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #e9cbd5,
+      #fff3f5 35%,
+      #f6dce5 70%,
+      #dfbac9
+    );
+
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.25),
+    inset 0 -8px 12px rgba(179, 113, 139, 0.15);
+}
+
+/* Frosting and cake top */
+
+.cake-placeholder::after {
+  content: "";
+
+  position: absolute;
+  z-index: 2;
+
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 183px;
+  height: 29px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 25% 50%,
+      #ff8dbb 0 5px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 73% 45%,
+      #ff8dbb 0 5px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #fff9fb, #f5dce7);
+
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.1),
+    inset 0 -3px 5px rgba(224, 161, 187, 0.2);
+}
+
+/* Candles and flames */
+
 .cake-placeholder span {
-  font-size: 75px;
+  position: absolute;
+  z-index: 3;
+
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: block;
+
+  width: 150px;
+  height: 55px;
+
+  font-size: 0;
+  color: transparent;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 12%,
+      #fff3a6 0 3px,
+      #ffad50 4px,
+      transparent 7px
+    ),
+    radial-gradient(
+      ellipse at 24% 12%,
+      #fff3a6 0 3px,
+      #ffad50 4px,
+      transparent 7px
+    ),
+    radial-gradient(
+      ellipse at 76% 12%,
+      #fff3a6 0 3px,
+      #ffad50 4px,
+      transparent 7px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      #ff9ac8 22% 26%,
+      transparent 26% 48%,
+      #f4e6a8 48% 52%,
+      transparent 52% 74%,
+      #ff9ac8 74% 78%,
+      transparent 78%
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+
+  background-repeat: no-repeat;
+
+  background-position:
+    center top,
+    center top,
+    center top,
+    center top;
+
+  animation: candleGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* Strawberries on the cake */
+
+.cake-placeholder span::before,
+.cake-placeholder span::after {
+  content: "♥";
+
+  position: absolute;
+  top: 44px;
+
+  color: #ed6b91;
+  font-size: 17px;
+
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.cake-placeholder span::before {
+  left: 35px;
+  transform: rotate(-15deg);
+}
+
+.cake-placeholder span::after {
+  right: 35px;
+  transform: rotate(15deg);
+}
+
+/* Candle glow */
+
+@keyframes candleGlow {
+  from {
+    filter: brightness(1);
+  }
+
+  to {
+    filter: brightness(1.15);
+  }
+}
+
+/* Candle flames disappear */
+
+.cake-placeholder.candles-blown-out span {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      #ff9ac8 22% 26%,
+      transparent 26% 48%,
+      #f4e6a8 48% 52%,
+      transparent 52% 74%,
+      #ff9ac8 74% 78%,
+      transparent 78%
+    );
+
+  animation: none;
+}
+
+/* Smoke wisps */
+
+.cake-placeholder.candles-blown-out span::before,
+.cake-placeholder.candles-blown-out span::after {
+  content: "";
+
+  position: absolute;
+  top: -8px;
+
+  width: 13px;
+  height: 27px;
+
+  border: 2px solid rgba(220, 215, 225, 0.65);
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 50%;
+
+  animation: smokeRise 1.4s ease-out forwards;
+}
+
+.cake-placeholder.candles-blown-out span::before {
+  left: 32px;
+}
+
+.cake-placeholder.candles-blown-out span::after {
+  right: 32px;
+  animation-delay: 0.15s;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7) rotate(0deg);
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-32px) scale(1.4) rotate(25deg);
+  }
+}
+
+/* Sparkles around the cake */
+
+.cake-placeholder.candles-blown-out {
+  animation: cakeSparkle 1s ease-out;
+}
+
+@keyframes cakeSparkle {
+  0% {
+    filter: brightness(1);
+  }
+
+  45% {
+    filter: brightness(1.5);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
 }
 
 .birthday-cake-area .primary-btn {
   margin: 0 auto;
 }
+
+/* =========================
+   CHOPPER CELEBRATION
+========================= */
 
 .chopper-celebration {
   width: 100%;
@@ -813,8 +1073,6 @@ body {
   .note-section {
     padding: 100px 7vw;
   }
-
-  /* Stack heading and button on smaller screens */
 
   .memories-header {
     align-items: flex-start;
