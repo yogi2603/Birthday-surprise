@@ -1,3 +1,4 @@
+
 :root {
   --bg: #08090d;
   --panel: #101219;
@@ -309,6 +310,26 @@ body {
   max-width: 600px;
 }
 
+/* Heading and second scroll button */
+
+.memories-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+}
+
+.memories-header .section-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.memory-scroll-cue {
+  position: static;
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+
 .section-heading h2,
 .note-card h2 {
   font-size: clamp(3rem, 6vw, 5rem);
@@ -519,6 +540,19 @@ body {
   .memories,
   .note-section {
     padding: 100px 7vw;
+  }
+
+  /* Stack heading and button on smaller screens */
+
+  .memories-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .memory-scroll-cue {
+    margin-top: 0;
+    left: auto;
   }
 
   .memory-grid {
