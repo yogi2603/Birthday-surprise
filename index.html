@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090d" />
+  <meta name="description" content="A little birthday page made with care." />
+  <title>A Little Piece of Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar"><span class="tiny-mark">✳</span><span>A LITTLE SOMETHING</span><span class="top-date">MADE WITH CARE · <span id="year"></span></span></header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> A SMALL BIRTHDAY SURPRISE</p>
+        <h1>For your<br><em>special day.</em></h1>
+        <p class="intro">Some moments deserve a little place of their own. So here's a tiny corner of the internet, made to celebrate you.</p>
+        <button class="primary-btn" id="beginBtn">Open your little surprise <span>↗</span></button>
+        <p class="micro-note">BEST EXPERIENCED WITH THE SOUND ON · BUT NOT REQUIRED</p>
+      </div>
+      <div class="tree-wrap">
+        <div class="tree-caption">GROWING A LITTLE HAPPINESS <span>✦</span></div>
+        <canvas id="treeCanvas" aria-label="An animated tree blossoming into a heart-shaped canopy of colorful flowers"></canvas>
+        <div class="ground-line"></div>
+        <div class="tree-footnote">one flower for every little reason to smile</div>
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="memories section-hidden" id="memories">
+      <div class="section-heading"><p class="eyebrow">01 / LITTLE MOMENTS</p><h2>A few things<br><em>worth keeping.</em></h2><p class="section-lead">The best memories are often the little ones. Add your own moments below and make this page yours.</p></div>
+      <div class="memory-grid" id="memoryGrid">
+        <article class="memory-card"><span class="card-number">01</span><div class="memory-icon">✿</div><h3>The little things</h3><p>[Add a small detail, joke, or ordinary moment you remember.]</p></article>
+        <article class="memory-card"><span class="card-number">02</span><div class="memory-icon">☾</div><h3>A favorite moment</h3><p>[Write about a memory that still makes you smile.]</p></article>
+        <article class="memory-card"><span class="card-number">03</span><div class="memory-icon">♡</div><h3>Something to celebrate</h3><p>[Add something you genuinely appreciate about her.]</p></article>
+      </div>
+    </section>
+
+    <section class="note-section section-hidden" id="note">
+      <div class="note-card">
+        <p class="eyebrow">02 / A BIRTHDAY NOTE</p>
+        <div class="note-flower">✿</div>
+        <h2>A wish for <em>you.</em></h2>
+        <p class="letter">Happy birthday! I hope this next chapter brings you kind people, unexpected reasons to laugh, new things to be excited about, and plenty of moments that feel like sunshine. You deserve a day that feels as lovely as the little things that make you, you.</p>
+        <p class="signoff">Wishing you the happiest birthday, <span>— from me</span></p>
+      </div>
+    </section>
+
+    <footer class="footer section-hidden" id="footer"><span>MADE OF PIXELS, FLOWERS & GOOD WISHES</span><span>✳</span><span>TAKE CARE, ALWAYS.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
