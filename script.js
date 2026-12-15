@@ -2,12 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   const canvas = document.getElementById("treeCanvas");
-
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-
-  if (!ctx) return;
+  const ctx = canvas ? canvas.getContext("2d") : null;
 
   const button = document.getElementById("beginBtn");
 
@@ -53,6 +48,8 @@ document.addEventListener("DOMContentLoaded", function () {
   let hasStarted = false;
 
   function resizeCanvas() {
+    if (!canvas || !ctx) return;
+
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -132,7 +129,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const controlX = x + Math.cos(angle) * length * 0.5;
     const controlY = y + Math.sin(angle) * length * 0.5;
 
-    // Calculate the growing point on the curved branch
     const curveX =
       (1 - t) * (1 - t) * x +
       2 * (1 - t) * t * controlX +
@@ -161,7 +157,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.lineCap = "round";
     ctx.stroke();
 
-    // Grow smaller branches after the parent branch
     if (growth > 0.88) {
 
       drawBranch(
@@ -246,7 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Main animation
+  // Main tree animation
   function animate(timestamp) {
 
     if (!animationStart) animationStart = timestamp;
@@ -258,12 +253,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const cx = width / 2;
     const base = height * 0.84;
 
-    // Tree growth takes approximately 3 seconds
     const treeProgress = ease(
       Math.min(1, elapsed / 3)
     );
 
-    // Draw growing tree
     drawBranch(
       cx,
       base,
@@ -274,7 +267,6 @@ document.addEventListener("DOMContentLoaded", function () {
       0
     );
 
-    // Flowers bloom after the branches begin growing
     flowers.forEach(function (flower) {
 
       const opacity = Math.min(
@@ -287,12 +279,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    // Golden finishing effect
     if (elapsed > 4.1) {
       drawSparkles(elapsed);
     }
 
-    // Finish after approximately 5.5 seconds
     if (elapsed < 5.6) {
       requestAnimationFrame(animate);
     }
@@ -301,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Start the tree only once
   function startTree() {
 
-    if (hasStarted) return;
+    if (!canvas || !ctx || hasStarted) return;
 
     hasStarted = true;
 
@@ -318,7 +308,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       startTree();
 
-      // Start music when the button is clicked
       if (!musicStarted) {
 
         musicStarted = true;
@@ -339,7 +328,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Chopper birthday sequence
+  // =========================
+  // CHOPPER BIRTHDAY SEQUENCE
+  // =========================
+
   const chopperDialogue = document.getElementById("chopperDialogue");
   const chopperText = document.getElementById("chopperText");
   const chopperNextBtn = document.getElementById("chopperNextBtn");
@@ -364,7 +356,7 @@ document.addEventListener("DOMContentLoaded", function () {
     birthdayCakeArea.hidden = true;
   }
 
-  if (chopperNextBtn && chopperText) {
+  if (chopperNextBtn && chopperText && chopperDialogue) {
 
     chopperNextBtn.addEventListener("click", function () {
 
@@ -376,15 +368,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
       } else {
 
-        // Finish the dialogue and reveal the cake
         chopperDialogue.hidden = true;
 
         if (birthdayCakeArea) {
+
           birthdayCakeArea.hidden = false;
+
           birthdayCakeArea.scrollIntoView({
             behavior: "smooth",
             block: "center"
           });
+
         }
 
         if (blowCandlesBtn) {
@@ -397,7 +391,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   }
 
-  // Blow out the birthday candles
+  // =========================
+  // BLOW OUT THE CANDLES
+  // =========================
+
   if (blowCandlesBtn) {
 
     blowCandlesBtn.addEventListener("click", function () {
@@ -409,26 +406,12 @@ document.addEventListener("DOMContentLoaded", function () {
       blowCandlesBtn.disabled = true;
       blowCandlesBtn.textContent = "Candles blown out! ♡";
 
-      // Trigger the cake's visual effect
+      // Trigger smoke and cake sparkle
       if (cakePlaceholder) {
-
         cakePlaceholder.classList.add("candles-blown-out");
-
-        cakePlaceholder.animate(
-          [
-            { transform: "scale(1)" },
-            { transform: "scale(1.08)" },
-            { transform: "scale(1)" }
-          ],
-          {
-            duration: 650,
-            easing: "ease-out"
-          }
-        );
-
       }
 
-      // Hide the cake area and reveal Chopper's celebration
+      // Give the smoke animation time to finish
       setTimeout(function () {
 
         if (birthdayCakeArea) {
@@ -465,13 +448,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-      }, 700);
+      }, 1500);
 
     });
 
   }
 
-  // Show sections when scrolling
+  // =========================
+  // SCROLL REVEAL ANIMATION
+  // =========================
+
   const observer = new IntersectionObserver(
     function (entries) {
 
@@ -495,7 +481,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   );
 
-  // Update footer year
+  // =========================
+  // UPDATE FOOTER YEAR
+  // =========================
+
   const year = document.getElementById("year");
 
   if (year) {
