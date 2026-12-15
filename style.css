@@ -765,6 +765,48 @@ body {
   display: none;
 }
 
+/* Smoke rising from all three candles */
+
+.cake-placeholder.candles-blown-out span::before {
+  display: block;
+  top: -17px;
+  left: 32px;
+  width: 8px;
+  height: 15px;
+
+  background: transparent;
+  border: 2px solid rgba(220, 215, 225, 0.7);
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 50%;
+
+  box-shadow:
+    39px 0 rgba(220, 215, 225, 0.7),
+    78px 0 rgba(220, 215, 225, 0.7);
+
+  animation: smokeRise 1.4s ease-out forwards;
+}
+
+.cake-placeholder.candles-blown-out span::after {
+  display: none;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(.7);
+  }
+
+  35% {
+    opacity: .8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-32px) scale(1.4);
+  }
+}
+
 /* Cake sparkle */
 
 .cake-placeholder.candles-blown-out {
