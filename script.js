@@ -151,19 +151,20 @@ document.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(animate);
   }
 
-  startTree();
+  
 
-  window.addEventListener("resize", startTree);
+  
 
   // Birthday button
   const button = document.getElementById("beginBtn");
   const memories = document.getElementById("memories");
 
-  if (button && memories) {
+ if (button && memories) {
     button.addEventListener("click", function () {
-      memories.scrollIntoView({ behavior: "smooth" });
+        startTree();
+        memories.scrollIntoView({ behavior: "smooth" });
     });
-  }
+}
 
   // Show sections when scrolling
   const observer = new IntersectionObserver(function (entries) {
