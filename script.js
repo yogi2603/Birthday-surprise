@@ -339,6 +339,138 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Chopper birthday sequence
+  const chopperDialogue = document.getElementById("chopperDialogue");
+  const chopperText = document.getElementById("chopperText");
+  const chopperNextBtn = document.getElementById("chopperNextBtn");
+  const chopperCharacter = document.querySelector(".chopper-character");
+
+  const birthdayCakeArea = document.getElementById("birthdayCakeArea");
+  const blowCandlesBtn = document.getElementById("blowCandlesBtn");
+  const chopperCelebration = document.getElementById("chopperCelebration");
+  const cakePlaceholder = document.querySelector(".cake-placeholder");
+
+  const chopperMessages = [
+    "Happy birthday, Shivani! I brought you something! 🎂",
+    "It's a special birthday cake, made with lots of love and strawberries! 🍓",
+    "Now close your eyes, make a wish, and get ready! ✨"
+  ];
+
+  let dialogueIndex = 0;
+  let candlesBlownOut = false;
+
+  // Prepare the birthday sequence
+  if (birthdayCakeArea) {
+    birthdayCakeArea.hidden = true;
+  }
+
+  if (chopperNextBtn && chopperText) {
+
+    chopperNextBtn.addEventListener("click", function () {
+
+      dialogueIndex++;
+
+      if (dialogueIndex < chopperMessages.length) {
+
+        chopperText.textContent = chopperMessages[dialogueIndex];
+
+      } else {
+
+        // Finish the dialogue and reveal the cake
+        chopperDialogue.hidden = true;
+
+        if (birthdayCakeArea) {
+          birthdayCakeArea.hidden = false;
+          birthdayCakeArea.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }
+
+        if (blowCandlesBtn) {
+          blowCandlesBtn.hidden = false;
+        }
+
+      }
+
+    });
+
+  }
+
+  // Blow out the birthday candles
+  if (blowCandlesBtn) {
+
+    blowCandlesBtn.addEventListener("click", function () {
+
+      if (candlesBlownOut) return;
+
+      candlesBlownOut = true;
+
+      blowCandlesBtn.disabled = true;
+      blowCandlesBtn.textContent = "Candles blown out! ♡";
+
+      // Trigger the cake's visual effect
+      if (cakePlaceholder) {
+
+        cakePlaceholder.classList.add("candles-blown-out");
+
+        cakePlaceholder.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.08)" },
+            { transform: "scale(1)" }
+          ],
+          {
+            duration: 650,
+            easing: "ease-out"
+          }
+        );
+
+      }
+
+      // Hide the cake area and reveal Chopper's celebration
+      setTimeout(function () {
+
+        if (birthdayCakeArea) {
+          birthdayCakeArea.hidden = true;
+        }
+
+        if (chopperCelebration) {
+
+          chopperCelebration.hidden = false;
+
+          chopperCelebration.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+
+        }
+
+        // Give Chopper a little celebration animation
+        if (chopperCharacter) {
+
+          chopperCharacter.animate(
+            [
+              { transform: "translateY(0) rotate(0deg)" },
+              { transform: "translateY(-14px) rotate(-3deg)" },
+              { transform: "translateY(0) rotate(3deg)" },
+              { transform: "translateY(-7px) rotate(0deg)" },
+              { transform: "translateY(0) rotate(0deg)" }
+            ],
+            {
+              duration: 900,
+              easing: "ease-in-out"
+            }
+          );
+
+        }
+
+      }, 700);
+
+    });
+
+  }
+
   // Show sections when scrolling
   const observer = new IntersectionObserver(
     function (entries) {
