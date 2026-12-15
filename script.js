@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
   const canvas = document.getElementById("treeCanvas");
@@ -10,6 +9,13 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!ctx) return;
 
   const button = document.getElementById("beginBtn");
+
+//Background bday music
+  const music = new Audio("birthday-instrumental.mp3.mp3");
+  music.loop = true;
+  music.volume = 0.5;
+
+  let musicStarted = false;
 
   const colors = [
     "#ff5fa2", "#ff8fc2", "#ffbd54",
@@ -283,12 +289,32 @@ document.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(animate);
   }
 
-  // Birthday button
-  if (button) {
-    button.addEventListener("click", function () {
-      startTree();
-    });
-  }
+// Birthday button
+if (button) {
+  button.addEventListener("click", function () {
+
+    startTree();
+
+    // Start music when the button is clicked
+    if (!musicStarted) {
+
+      musicStarted = true;
+
+      music.play().then(function () {
+
+        console.log("Birthday music started!");
+
+      }).catch(function (error) {
+
+        musicStarted = false;
+        console.error("Music playback failed:", error);
+
+      });
+
+    }
+
+  });
+}
 
   // Show sections when scrolling
   const observer = new IntersectionObserver(
