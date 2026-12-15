@@ -453,13 +453,32 @@ body {
 }
 
 .signoff {
+  margin-bottom: 0;
+
   font: 11px var(--mono);
   letter-spacing: 0.04em;
+  line-height: 1.8;
   color: #9999a5;
 }
 
 .signoff span {
   color: #ff9ac8;
+}
+
+/* =========================
+   CHOPPER LINK BUTTON
+========================= */
+
+.chopper-link {
+  display: block;
+  width: fit-content;
+
+  margin: 30px auto 0;
+
+  position: relative;
+  clear: both;
+
+  text-decoration: none;
 }
 
 /* =========================
@@ -571,6 +590,11 @@ body {
 
   .note-card {
     padding: 55px 8%;
+  }
+
+  .chopper-link {
+    max-width: 100%;
+    text-align: center;
   }
 
   .footer {
