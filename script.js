@@ -11,13 +11,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const button = document.getElementById("beginBtn");
 
-  // Scroll to Explore button
+  // Scroll buttons
+   // Scroll buttons
   const scrollExploreBtn = document.getElementById("scrollExploreBtn");
+  const scrollToNoteBtn = document.getElementById("scrollToNoteBtn");
   const memoriesSection = document.getElementById("memories");
+  const noteSection = document.getElementById("note");
 
   if (scrollExploreBtn && memoriesSection) {
     scrollExploreBtn.addEventListener("click", function () {
       memoriesSection.scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  }
+
+  if (scrollToNoteBtn && noteSection) {
+    scrollToNoteBtn.addEventListener("click", function () {
+      noteSection.scrollIntoView({
         behavior: "smooth"
       });
     });
