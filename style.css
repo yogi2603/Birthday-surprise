@@ -490,6 +490,249 @@ body {
 }
 
 /* =========================
+   CHOPPER BIRTHDAY FINALE
+========================= */
+
+.chopper-section {
+  width: 100%;
+  padding: 110px 7vw 130px;
+  margin: 0 auto;
+  text-align: center;
+  overflow: hidden;
+}
+
+.chopper-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.chopper-container > .eyebrow {
+  margin-bottom: 20px;
+}
+
+.chopper-heading {
+  margin: 0 auto 55px;
+
+  font: 500 clamp(2.8rem, 5vw, 4.6rem)/1.08 var(--serif);
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+
+.chopper-heading em {
+  color: #ff9ac8;
+  font-weight: 500;
+}
+
+.chopper-scene {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+}
+
+.chopper-character {
+  width: 42%;
+  max-width: 290px;
+  min-width: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chopper-image {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  max-height: 290px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+
+  filter: drop-shadow(0 12px 25px rgba(255, 120, 181, 0.12));
+}
+
+.chopper-dialogue {
+  flex: 1;
+  max-width: 390px;
+  min-width: 0;
+
+  padding: 28px;
+  text-align: left;
+
+  background: linear-gradient(145deg, #14151d, #0d0f15);
+  border: 1px solid rgba(255, 154, 200, 0.2);
+  border-radius: 5px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.dialogue-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 18px;
+
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  color: #ff9ac8;
+}
+
+.dialogue-heart {
+  font-size: 20px;
+}
+
+.chopper-dialogue p {
+  margin: 0 0 24px;
+
+  font: 16px/1.9 var(--serif);
+  color: #d4cfd8;
+}
+
+.chopper-dialogue .primary-btn {
+  display: inline-block;
+}
+
+.birthday-cake-area {
+  width: 100%;
+  max-width: 600px;
+  margin: 75px auto 0;
+  padding: 35px 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 126, 183, 0.07),
+      transparent 70%
+    ),
+    #0d0f15;
+
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.birthday-cake-area h3 {
+  margin: 0 0 12px;
+
+  font: 500 27px var(--serif);
+  color: #ffeaf4;
+}
+
+.birthday-cake-area > p {
+  margin: 0 auto 25px;
+
+  font-size: 13px;
+  line-height: 1.8;
+  color: #9999a5;
+}
+
+.cake-placeholder {
+  width: 150px;
+  height: 130px;
+  margin: 5px auto 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 154, 200, 0.1),
+    transparent 70%
+  );
+}
+
+.cake-placeholder span {
+  font-size: 75px;
+}
+
+.birthday-cake-area .primary-btn {
+  margin: 0 auto;
+}
+
+.chopper-celebration {
+  width: 100%;
+  max-width: 650px;
+  margin: 55px auto 0;
+  text-align: center;
+
+  animation: chopperCelebrate 0.8s ease both;
+}
+
+.chopper-celebration > h2 {
+  margin: 0 0 15px;
+
+  font: 500 clamp(2.5rem, 5vw, 4rem) var(--serif);
+  color: #ff9ac8;
+}
+
+.chopper-celebration > p {
+  margin: 0 auto 35px;
+
+  font: 16px/1.8 var(--serif);
+  color: #c0bdc7;
+}
+
+.final-birthday-message {
+  padding: 35px 25px;
+
+  border: 1px solid rgba(255, 154, 200, 0.25);
+  background: rgba(255, 126, 183, 0.05);
+}
+
+.final-birthday-message h2 {
+  margin: 0 0 15px;
+
+  font: 500 clamp(2rem, 4vw, 3rem) var(--serif);
+}
+
+.final-birthday-message h2 em {
+  color: #ff9ac8;
+}
+
+.final-birthday-message p {
+  margin: 0;
+
+  font: 14px/1.8 var(--serif);
+  color: #aaa9b4;
+}
+
+.chopper-celebration[hidden],
+.birthday-cake-area[hidden],
+.chopper-dialogue[hidden] {
+  display: none;
+}
+
+@keyframes chopperCelebrate {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
    FOOTER
 ========================= */
 
@@ -598,6 +841,44 @@ body {
 
   .note-card {
     padding: 55px 8%;
+  }
+
+  .chopper-section {
+    padding: 85px 7vw 100px;
+  }
+
+  .chopper-heading {
+    margin-bottom: 35px;
+  }
+
+  .chopper-scene {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .chopper-character {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .chopper-image {
+    max-width: 190px;
+    max-height: 210px;
+  }
+
+  .chopper-dialogue {
+    width: 100%;
+    max-width: 420px;
+    flex: none;
+    text-align: center;
+  }
+
+  .dialogue-header {
+    justify-content: center;
+  }
+
+  .birthday-cake-area {
+    margin-top: 45px;
   }
 
   .footer {
