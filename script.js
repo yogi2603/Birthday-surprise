@@ -1,8 +1,15 @@
- 
+
 document.addEventListener("DOMContentLoaded", function () {
 
   const canvas = document.getElementById("treeCanvas");
+
+  if (!canvas) return;
+
   const ctx = canvas.getContext("2d");
+
+  if (!ctx) return;
+
+  const button = document.getElementById("beginBtn");
 
   const colors = [
     "#ff5fa2", "#ff8fc2", "#ffbd54",
@@ -11,7 +18,10 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   let flowers = [];
+  let sparkles = [];
   let width, height;
+  let animationStart = null;
+  let hasStarted = false;
 
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
@@ -26,12 +36,14 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     flowers = [];
+    sparkles = [];
 
     const cx = width / 2;
     const cy = height * 0.38;
     const rx = Math.min(width * 0.35, 210);
     const ry = Math.min(height * 0.30, 190);
 
+    // Generate flowers
     for (let i = 0; i < 450; i++) {
       let x, y;
 
@@ -48,25 +60,71 @@ document.addEventListener("DOMContentLoaded", function () {
         y: cy + y * ry,
         size: 1 + Math.random() * 1.5,
         color: colors[Math.floor(Math.random() * colors.length)],
-        delay: Math.random() * 2,
+        delay: Math.random() * 1.6,
         angle: Math.random() * 6.28
+      });
+    }
+
+    // Generate finishing sparkles
+    for (let i = 0; i < 22; i++) {
+      sparkles.push({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.75,
+        size: 1 + Math.random() * 2,
+        phase: Math.random() * Math.PI * 2
       });
     }
   }
 
-  function drawBranch(x, y, length, angle, depth) {
+  // Smooth animation curve
+  function ease(t) {
+    return t * t * (3 - 2 * t);
+  }
+
+  // Gradually grow each branch
+  function drawBranch(x, y, length, angle, depth, progress, level) {
+
     if (depth === 0) return;
+
+    const start = level * 0.085;
+
+    const growth = Math.max(
+      0,
+      Math.min(1, (progress - start) / 0.48)
+    );
+
+    if (growth <= 0) return;
+
+    const t = ease(growth);
 
     const endX = x + Math.cos(angle) * length;
     const endY = y + Math.sin(angle) * length;
+
+    const controlX = x + Math.cos(angle) * length * 0.5;
+    const controlY = y + Math.sin(angle) * length * 0.5;
+
+    // Calculate the growing point on the curved branch
+    const curveX =
+      (1-t)*(1-t)*x +
+      2*(1-t)*t*controlX +
+      t*t*endX;
+
+    const curveY =
+      (1-t)*(1-t)*y +
+      2*(1-t)*t*controlY +
+      t*t*endY;
+
+    const subControlX = x + (controlX - x) * t;
+    const subControlY = y + (controlY - y) * t;
 
     ctx.beginPath();
     ctx.moveTo(x, y);
 
     ctx.quadraticCurveTo(
-      x + Math.cos(angle) * length * 0.5,
-      y + Math.sin(angle) * length * 0.5,
-      endX, endY
+      subControlX,
+      subControlY,
+      curveX,
+      curveY
     );
 
     ctx.strokeStyle = "#c77c9c";
@@ -74,11 +132,32 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.lineCap = "round";
     ctx.stroke();
 
-    drawBranch(endX, endY, length * 0.72, angle - 0.55, depth - 1);
-    drawBranch(endX, endY, length * 0.72, angle + 0.55, depth - 1);
+    // Grow smaller branches after the parent branch
+    if (growth > 0.88) {
+
+      drawBranch(
+        endX, endY,
+        length * 0.72,
+        angle - 0.55,
+        depth - 1,
+        progress,
+        level + 1
+      );
+
+      drawBranch(
+        endX, endY,
+        length * 0.72,
+        angle + 0.55,
+        depth - 1,
+        progress,
+        level + 1
+      );
+    }
   }
 
+  // Draw individual flowers
   function drawFlower(f, opacity) {
+
     ctx.save();
 
     ctx.translate(f.x, f.y);
@@ -86,12 +165,15 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.globalAlpha = opacity;
 
     for (let i = 0; i < 5; i++) {
+
       ctx.rotate(Math.PI * 2 / 5);
 
       ctx.beginPath();
+
       ctx.ellipse(
         0, -3 * f.size,
-        2 * f.size, 3 * f.size,
+        2 * f.size,
+        3 * f.size,
         0, 0, Math.PI * 2
       );
 
@@ -101,15 +183,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
     ctx.beginPath();
     ctx.arc(0, 0, f.size, 0, Math.PI * 2);
+
     ctx.fillStyle = "#fff0b5";
     ctx.fill();
 
     ctx.restore();
   }
 
-  let animationStart = null;
+  // Gentle golden finishing sparkles
+  function drawSparkles(elapsed) {
 
+    const progress = Math.min(
+      1,
+      Math.max(0, (elapsed - 4.1) / 1.1)
+    );
+
+    sparkles.forEach(function (s) {
+
+      const opacity =
+        progress *
+        (0.35 + 0.45 * Math.sin(elapsed * 2 + s.phase));
+
+      ctx.save();
+
+      ctx.globalAlpha = Math.max(0, opacity);
+      ctx.fillStyle = "#ffe6a1";
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    });
+  }
+
+  // Main animation
   function animate(timestamp) {
+
     if (!animationStart) animationStart = timestamp;
 
     const elapsed = (timestamp - animationStart) / 1000;
@@ -119,20 +229,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const cx = width / 2;
     const base = height * 0.84;
 
-    // Draw the tree
+    // Tree growth takes approximately 3 seconds
+    const treeProgress = ease(
+      Math.min(1, elapsed / 3)
+    );
+
+    // Draw growing tree
     drawBranch(
       cx,
       base,
       Math.min(height * 0.23, 150),
       -Math.PI / 2,
-      8
+      8,
+      treeProgress,
+      0
     );
 
-    // Draw the flowers
+    // Flowers bloom after the branches begin growing
     flowers.forEach(function (flower) {
+
       const opacity = Math.min(
         1,
-        Math.max(0, (elapsed - flower.delay) * 1.5)
+        Math.max(0, (elapsed - 1.8 - flower.delay) * 1.5)
       );
 
       if (opacity > 0) {
@@ -140,45 +258,61 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    if (elapsed < 4) {
+    // Golden finishing effect
+    if (elapsed > 4.1) {
+      drawSparkles(elapsed);
+    }
+
+    // Finish after approximately 5.5 seconds
+    if (elapsed < 5.6) {
       requestAnimationFrame(animate);
     }
   }
 
+  // Start the tree only once
   function startTree() {
-    animationStart = null;
+
+    if (hasStarted) return;
+
+    hasStarted = true;
+
     resizeCanvas();
+
+    animationStart = null;
+
     requestAnimationFrame(animate);
   }
 
-  
-
-  
-
   // Birthday button
-  const button = document.getElementById("beginBtn");
-  const memories = document.getElementById("memories");
-
- if (button && memories) {
+  if (button) {
     button.addEventListener("click", function () {
-        startTree();
-        memories.scrollIntoView({ behavior: "smooth" });
+      startTree();
     });
-}
+  }
 
   // Show sections when scrolling
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("section-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  const observer = new IntersectionObserver(
+    function (entries) {
 
-  document.querySelectorAll(".section-hidden").forEach(function (section) {
-    observer.observe(section);
-  });
+      entries.forEach(function (entry) {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("section-visible");
+
+          observer.unobserve(entry.target);
+        }
+      });
+
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".section-hidden").forEach(
+    function (section) {
+      observer.observe(section);
+    }
+  );
 
   // Update footer year
   const year = document.getElementById("year");
@@ -188,3 +322,4 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+ 
