@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const button = document.getElementById("beginBtn");
 
   // Scroll buttons
-   // Scroll buttons
   const scrollExploreBtn = document.getElementById("scrollExploreBtn");
   const scrollToNoteBtn = document.getElementById("scrollToNoteBtn");
   const memoriesSection = document.getElementById("memories");
@@ -372,4 +371,3 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
-
