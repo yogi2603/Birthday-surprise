@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,31 +7,54 @@
   <meta name="theme-color" content="#08090d" />
   <meta name="description" content="A little birthday page made with care." />
   <title>A Little Piece of Us</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <div class="grain" aria-hidden="true"></div>
-<header class="topbar">
-  <span>A LITTLE SOMETHING</span>
-  <span class="top-date">MADE WITH CARE</span>
-</header>
+
+  <header class="topbar">
+    <span>A LITTLE SOMETHING</span>
+    <span class="top-date">MADE WITH CARE</span>
+  </header>
 
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> A SMALL BIRTHDAY SURPRISE</p>
+
         <h1>For your<br><em>Shivani!</em></h1>
-        <p class="intro">Some moments deserve a little place of their own. So here's a tiny corner of the internet, made to celebrate you.</p>
-        <button class="primary-btn" id="beginBtn">Open your little surprise <span>↗</span></button>
-        <p class="micro-note">BEST EXPERIENCED WITH THE SOUND ON · BUT NOT REQUIRED</p>
+
+        <p class="intro">
+          Some moments deserve a little place of their own. So here's a tiny corner of the internet, made to celebrate you.
+        </p>
+
+        <button class="primary-btn" id="beginBtn">
+          Open your little surprise <span>↗</span>
+        </button>
+
+        <p class="micro-note">
+          BEST EXPERIENCED WITH THE SOUND ON · BUT NOT REQUIRED
+        </p>
       </div>
 
       <div class="tree-wrap">
-        <div class="tree-caption">GROWING A LITTLE HAPPINESS <span>✦</span></div>
-        <canvas id="treeCanvas" aria-label="An animated tree blossoming into a heart-shaped canopy of colorful flowers"></canvas>
+        <div class="tree-caption">
+          GROWING A LITTLE HAPPINESS <span>✦</span>
+        </div>
+
+        <canvas
+          id="treeCanvas"
+          aria-label="An animated tree blossoming into a heart-shaped canopy of colorful flowers">
+        </canvas>
+
         <div class="ground-line"></div>
         <div class="tree-footnote">one flower for every little reason to smile</div>
       </div>
@@ -40,52 +64,76 @@
       </button>
     </section>
 
+
+    <!-- MEMORIES SECTION -->
     <section class="memories section-hidden" id="memories">
+
+      <button class="scroll-cue memory-scroll-cue" id="scrollToNoteBtn" type="button">
+        A LITTLE MORE <span>↓</span>
+      </button>
+
       <div class="section-heading">
         <h2>A few things<br><em>worth keeping.</em></h2>
       </div>
 
       <div class="memory-grid" id="memoryGrid">
+
         <article class="memory-card">
           <span class="card-number">01</span>
           <div class="memory-icon">✿</div>
           <h3>Little moments</h3>
-          <p>I still remember how our conversations first started, with you sending random GIFs and being your silly self. Somehow, even the most random conversations always ended up making me smile.</p>
+          <p>
+            I still remember how our conversations first started, with you sending random GIFs and being your silly self. Somehow, even the most random conversations always ended up making me smile.
+          </p>
         </article>
 
         <article class="memory-card">
           <span class="card-number">02</span>
           <div class="memory-icon">☾</div>
           <h3>A memory to keep</h3>
-          <p>I still remember when you finally told me you liked me. I had a little idea already, but hearing it from you was something else. It was such a sweet moment, and definitely one I'll always remember with a smile.</p>
+          <p>
+            I still remember when you finally told me you liked me. I had a little idea already, but hearing it from you was something else. It was such a sweet moment, and definitely one I'll always remember with a smile.
+          </p>
         </article>
 
         <article class="memory-card">
           <span class="card-number">03</span>
           <div class="memory-icon">♡</div>
           <h3>The person you are</h3>
-          <p>I'll always appreciate how you listened to me and made me feel like I could talk to you about anything. You were the first person who genuinely made me feel like my opinions mattered, and that's something I'll always appreciate. Even the smallest conversations with you meant a lot, and you have such a genuinely kind heart. I'm glad I got to know that side of you!</p>
+          <p>
+            I'll always appreciate how you listened to me and made me feel like I could talk to you about anything. You were the first person who genuinely made me feel like my opinions mattered, and that's something I'll always appreciate. Even the smallest conversations with you meant a lot, and you have such a genuinely kind heart. I'm glad I got to know that side of you!
+          </p>
         </article>
-      </div>
 
-      <button class="scroll-cue memory-scroll-cue" id="scrollToNoteBtn" type="button">
-        A LITTLE MORE <span>↓</span>
-      </button>
+      </div>
     </section>
 
+
+    <!-- BIRTHDAY NOTE SECTION -->
     <section class="note-section section-hidden" id="note">
       <div class="note-card">
         <div class="note-flower">✿</div>
+
         <h2>A wish for <em>you.</em></h2>
-        <p class="letter">Happy birthday, Shivani! I hope this next chapter brings you kind people, unexpected reasons to laugh, new things to be excited about, and plenty of moments that feel like sunshine. You deserve a day that feels as lovely as the little things that make you, you.</p>
-        <p class="signoff">Wishing you the happiest birthday, <span>— Yogesh❤️</span></p>
+
+        <p class="letter">
+          Happy birthday, Shivani! I hope this next chapter brings you kind people, unexpected reasons to laugh, new things to be excited about, and plenty of moments that feel like sunshine. You deserve a day that feels as lovely as the little things that make you, you.
+        </p>
+
+        <p class="signoff">
+          Wishing you the happiest birthday,
+          <span>— Yogesh❤️</span>
+        </p>
       </div>
     </section>
 
+
+    <!-- FOOTER -->
     <footer class="footer section-hidden" id="footer">
       <span>A LITTLE PAGE, MADE WITH CARE</span>
       <span>TAKE CARE, ALWAYS!</span>
     </footer>
+
   </main>
 
   <script src="script.js"></script>
