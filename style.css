@@ -218,18 +218,24 @@ button {
     0 0 45px rgba(255,180,190,0.08);
 }
 
+/* Garden starts hidden and opens through JavaScript */
+
 .garden-wrap {
-  opacity: 0;
-  transform: translateY(35px) scale(0.97);
-  animation: gardenFrameEnter 1.5s cubic-bezier(.2,.75,.25,1) forwards;
-  animation-delay: 0.25s;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 1.5s cubic-bezier(.2,.75,.25,1),
+    transform 1.5s cubic-bezier(.2,.75,.25,1);
 }
 
-@keyframes gardenFrameEnter {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.garden-wrap.garden-hidden {
+  opacity: 0;
+  transform: translateY(35px) scale(0.97);
+}
+
+.garden-wrap.garden-opening {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 #treeCanvas {
