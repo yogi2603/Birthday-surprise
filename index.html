@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -41,19 +42,30 @@
         </p>
       </div>
 
-      <!-- 3D FLOWER GARDEN -->
-      <div class="tree-wrap garden-wrap">
+      <!-- 360° FLOWER GARDEN -->
+      <div class="tree-wrap garden-wrap" id="gardenWorld">
+
         <div class="tree-caption">
           A LITTLE GARDEN OF HAPPINESS <span>✦</span>
         </div>
 
         <canvas
           id="treeCanvas"
-          aria-label="A colourful 3D flower garden beneath a changing sunset and starry night sky">
+          aria-label="An immersive 360-degree colourful flower garden. Drag to look around and tap flowers to interact."
+          title="Drag to explore the garden and tap flowers">
         </canvas>
 
-        <div class="tree-footnote">a little world filled with flowers</div>
-        <div class="garden-loading" id="gardenLoading">Your little garden is waking up…</div>
+        <div class="garden-interaction-hint">
+          DRAG TO EXPLORE · TAP FLOWERS
+        </div>
+
+        <div class="tree-footnote">
+          a little world filled with flowers
+        </div>
+
+        <div class="garden-loading" id="gardenLoading">
+          Your little garden is waking up…
+        </div>
       </div>
 
       <button class="scroll-cue" id="scrollExploreBtn" type="button">
@@ -230,7 +242,7 @@
     </footer>
   </main>
 
-  <!-- Three.js powers only the flower-garden canvas. -->
+  <!-- Three.js powers the immersive flower-garden canvas. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="script.js"></script>
 </body>
