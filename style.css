@@ -573,25 +573,20 @@ body {
 
 .birthday-cake-area {
   width: 100%;
-  max-width: 600px;
+  max-width: 760px;
   margin: 75px auto 0;
-  padding: 35px 25px;
+  padding: 35px 10px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(255, 126, 183, 0.07),
-      transparent 70%
-    ),
-    #0d0f15;
-
-  border: 1px solid var(--line);
-  border-radius: 5px;
+  /* No rectangular panel behind the cake */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .birthday-cake-area h3 {
@@ -618,12 +613,12 @@ body {
   isolation: isolate;
 
   width: 100%;
-  max-width: 560px;
+  max-width: 680px;
   min-height: 0;
   height: auto;
 
-  margin: 35px auto;
-  padding: 0 0 25px;
+  margin: 35px auto 45px;
+  padding: 0 0 20px;
 
   display: flex;
   flex-direction: column;
@@ -635,7 +630,7 @@ body {
   box-shadow: none;
 }
 
-/* Remove old cake graphics */
+/* Remove any old cake-shaped graphics */
 
 .multilingual-cake::before,
 .multilingual-cake::after {
@@ -644,17 +639,17 @@ body {
 }
 
 /* =========================
-   CANDLES
+   FIVE CANDLES
 ========================= */
 
 .text-cake-candles {
   position: relative;
   z-index: 2;
 
-  width: 55%;
-  height: 70px;
+  width: 48%;
+  height: 82px;
 
-  margin: 0 auto 8px;
+  margin: 0 auto 12px;
 
   display: flex;
   align-items: flex-end;
@@ -667,15 +662,17 @@ body {
   display: block;
 
   width: 9px;
-  height: 43px;
+  height: 57px;
 
-  border-radius: 3px;
+  border-radius: 2px;
 
   background: repeating-linear-gradient(
     135deg,
     #ff9ac8 0 5px,
     #fff0f6 5px 9px
   );
+
+  box-shadow: 0 0 8px rgba(255, 154, 200, 0.25);
 }
 
 .text-cake-candle:nth-child(even) {
@@ -684,6 +681,8 @@ body {
     #f3df91 0 5px,
     #fff8d9 5px 9px
   );
+
+  box-shadow: 0 0 8px rgba(243, 223, 145, 0.25);
 }
 
 /* Candle flames */
@@ -693,10 +692,10 @@ body {
 
   position: absolute;
   left: 50%;
-  top: -17px;
+  top: -19px;
 
-  width: 10px;
-  height: 15px;
+  width: 11px;
+  height: 17px;
 
   transform: translateX(-50%);
   transform-origin: center bottom;
@@ -710,7 +709,7 @@ body {
     #ff9c42 78%
   );
 
-  filter: drop-shadow(0 0 6px #ffbf63);
+  filter: drop-shadow(0 0 7px #ffbf63);
 
   animation: flameFlicker 0.55s ease-in-out infinite alternate;
 }
@@ -720,10 +719,10 @@ body {
 
   position: absolute;
   left: 50%;
-  top: -12px;
+  top: -13px;
 
   width: 3px;
-  height: 7px;
+  height: 8px;
 
   transform: translateX(-50%);
 
@@ -760,8 +759,9 @@ body {
   position: relative;
 
   display: block;
-
+  width: max-content;
   max-width: 100%;
+
   margin: 3px auto;
   padding: 1px 4px;
 
@@ -769,84 +769,90 @@ body {
   text-align: center;
 
   font-family: var(--sans);
-  font-size: clamp(9px, 1.55vw, 15px);
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: clamp(10px, 1.65vw, 16px);
+  font-weight: 600;
+  line-height: 1.55;
 
   color: #ffe5f2;
 
   text-shadow:
-    0 0 5px #ff9ac8,
-    0 0 12px rgba(191, 139, 255, 0.7);
+    0 0 4px rgba(255, 154, 200, 0.95),
+    0 0 9px rgba(191, 139, 255, 0.75),
+    0 0 17px rgba(115, 160, 255, 0.35);
+
+  transform-origin: center center;
 }
 
-/* Each row creates part of the cake silhouette */
+/* 
+   Each row is stretched to create the
+   sloping sides of the text cake.
+*/
 
 .cake-row.row-1 {
-  width: 38%;
+  transform: scaleX(0.85);
   color: #ffd7eb;
 }
 
 .cake-row.row-2 {
-  width: 48%;
+  transform: scaleX(0.95);
 }
 
 .cake-row.row-3 {
-  width: 40%;
+  transform: scaleX(1.05);
   color: #d9caff;
 }
 
 .cake-row.row-4 {
-  width: 58%;
+  transform: scaleX(1.08);
 }
 
 .cake-row.row-5 {
-  width: 55%;
+  transform: scaleX(1.12);
   color: #ffd7eb;
 }
 
 .cake-row.row-6 {
-  width: 75%;
+  transform: scaleX(1.18);
 }
 
 .cake-row.row-7 {
-  width: 48%;
+  transform: scaleX(1.22);
   color: #d9caff;
 }
 
 .cake-row.row-8 {
-  width: 65%;
+  transform: scaleX(1.25);
 }
 
 .cake-row.row-9 {
-  width: 75%;
+  transform: scaleX(1.3);
   color: #ffd7eb;
 }
 
 .cake-row.row-10 {
-  width: 72%;
+  transform: scaleX(1.35);
 }
 
 .cake-row.row-11 {
-  width: 60%;
+  transform: scaleX(1.4);
   color: #d9caff;
 }
 
 .cake-row.row-12 {
-  width: 80%;
+  transform: scaleX(1.45);
 }
 
 .cake-row.row-13 {
-  width: 92%;
+  transform: scaleX(1.5);
   color: #ffd7eb;
 }
 
 .cake-row.row-14 {
-  width: 85%;
+  transform: scaleX(1.55);
 }
 
 .cake-row.row-15 {
-  width: 70%;
+  transform: scaleX(1.6);
   color: #d9caff;
 }
 
@@ -868,46 +874,46 @@ body {
   font-size: 14px;
   line-height: 1;
 
-  filter: drop-shadow(0 0 5px rgba(255, 120, 181, 0.5));
+  filter: drop-shadow(0 0 6px rgba(255, 120, 181, 0.65));
 
   pointer-events: none;
 }
 
 .cake-row.row-4::before,
 .cake-row.row-12::before {
-  left: -23px;
+  left: -27px;
 }
 
 .cake-row.row-9::after,
 .cake-row.row-14::after {
-  right: -23px;
+  right: -27px;
 }
 
-/* Additional strawberries beside the candles */
+/* Strawberries beside the candles */
 
 .text-cake-candles::before,
 .text-cake-candles::after {
   content: "🍓";
 
   position: absolute;
-  bottom: -3px;
+  bottom: -5px;
 
   z-index: 3;
 
   font-size: 15px;
   line-height: 1;
 
-  filter: drop-shadow(0 0 5px rgba(255, 120, 181, 0.4));
+  filter: drop-shadow(0 0 6px rgba(255, 120, 181, 0.5));
 
   pointer-events: none;
 }
 
 .text-cake-candles::before {
-  left: 4%;
+  left: 2%;
 }
 
 .text-cake-candles::after {
-  right: 4%;
+  right: 2%;
 }
 
 /* =========================
@@ -923,13 +929,13 @@ body {
   right: 15%;
   bottom: 0;
 
-  height: 30px;
+  height: 35px;
 
   border-radius: 50%;
 
-  background: rgba(255, 120, 181, 0.25);
+  background: rgba(255, 120, 181, 0.22);
 
-  filter: blur(22px);
+  filter: blur(25px);
 
   pointer-events: none;
 }
@@ -1210,16 +1216,76 @@ body {
 
   .multilingual-cake {
     width: 100%;
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-
-  .cake-row {
-    font-size: clamp(8px, 2.2vw, 12px);
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .text-cake-candles {
     width: 65%;
+  }
+
+  .cake-row {
+    font-size: clamp(8px, 2.1vw, 12px);
+  }
+
+  .cake-row.row-1 {
+    transform: scaleX(0.9);
+  }
+
+  .cake-row.row-2 {
+    transform: scaleX(0.95);
+  }
+
+  .cake-row.row-3 {
+    transform: scaleX(1);
+  }
+
+  .cake-row.row-4 {
+    transform: scaleX(1.03);
+  }
+
+  .cake-row.row-5 {
+    transform: scaleX(1.06);
+  }
+
+  .cake-row.row-6 {
+    transform: scaleX(1.1);
+  }
+
+  .cake-row.row-7 {
+    transform: scaleX(1.12);
+  }
+
+  .cake-row.row-8 {
+    transform: scaleX(1.15);
+  }
+
+  .cake-row.row-9 {
+    transform: scaleX(1.18);
+  }
+
+  .cake-row.row-10 {
+    transform: scaleX(1.2);
+  }
+
+  .cake-row.row-11 {
+    transform: scaleX(1.22);
+  }
+
+  .cake-row.row-12 {
+    transform: scaleX(1.24);
+  }
+
+  .cake-row.row-13 {
+    transform: scaleX(1.26);
+  }
+
+  .cake-row.row-14 {
+    transform: scaleX(1.28);
+  }
+
+  .cake-row.row-15 {
+    transform: scaleX(1.3);
   }
 }
 
