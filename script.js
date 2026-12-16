@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
   // ==========================================
@@ -8,11 +9,30 @@ document.addEventListener("DOMContentLoaded", function () {
   const gardenLoading = document.getElementById("gardenLoading");
   const beginBtn = document.getElementById("beginBtn");
 
+  const gardenWrap = canvas
+    ? canvas.closest(".garden-wrap")
+    : null;
+
+  const captionTop = gardenWrap
+    ? gardenWrap.querySelector(".tree-caption")
+    : null;
+
+  const captionBottom = gardenWrap
+    ? gardenWrap.querySelector(".tree-footnote")
+    : null;
+
   const scrollExploreBtn = document.getElementById("scrollExploreBtn");
   const scrollToNoteBtn = document.getElementById("scrollToNoteBtn");
 
   const memoriesSection = document.getElementById("memories");
   const noteSection = document.getElementById("note");
+
+  // Hide the garden immediately.
+  // It will smoothly enter when the birthday button is clicked.
+
+  if (gardenWrap) {
+    gardenWrap.classList.add("garden-hidden");
+  }
 
   // ==========================================
   // SCROLL BUTTONS
@@ -62,15 +82,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const fireflies = [];
   const stars = [];
 
-  const raycaster = new THREE_AVAILABLE ? new THREE.Raycaster() : null;
+  const raycaster = THREE_AVAILABLE ? new THREE.Raycaster() : null;
   const pointer = THREE_AVAILABLE ? new THREE.Vector2() : null;
 
   let hoveredFlower = null;
   let flowerMessage;
-  let captionTop;
-  let captionBottom;
 
   // Richer, more varied flower colours
+
   const flowerColors = [
     "#ff3b83",
     "#ff70a6",
@@ -108,80 +127,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ==========================================
-  // GARDEN CAPTIONS
+  // GARDEN INTERACTION MESSAGE
   // ==========================================
 
-  function createGardenCaptions() {
+  function createFlowerMessage() {
 
-    if (!canvas) return;
+    if (!gardenWrap) return;
 
-    const wrapper = canvas.closest(".tree-wrap") || canvas.parentElement;
-
-    if (!wrapper) return;
-
-    wrapper.style.position = "relative";
-    wrapper.style.overflow = "hidden";
-
-    // Hide any old HTML captions until the garden is ready.
-    document.querySelectorAll("body *").forEach(function (element) {
-
-      if (element.children.length > 0) return;
-
-      const text = element.textContent.trim().toLowerCase();
-
-      if (
-        text === "a little garden of happiness" ||
-        text === "a little world filled with flowers"
-      ) {
-        element.style.opacity = "0";
-        element.style.visibility = "hidden";
-        element.dataset.gardenOldCaption = "true";
-      }
-    });
-
-    captionTop = document.createElement("div");
-    captionTop.className = "garden-caption garden-caption-top";
-    captionTop.textContent = "A LITTLE GARDEN OF HAPPINESS";
-
-    captionBottom = document.createElement("div");
-    captionBottom.className = "garden-caption garden-caption-bottom";
-    captionBottom.textContent = "a little world filled with flowers";
-
-    [captionTop, captionBottom].forEach(function (caption) {
-
-      Object.assign(caption.style, {
-        position: "absolute",
-        zIndex: "5",
-        opacity: "0",
-        visibility: "hidden",
-        pointerEvents: "none",
-        transition: "opacity 1.8s ease",
-        color: "#fff8f0",
-        fontFamily: "monospace",
-        letterSpacing: "2px",
-        textShadow: "0 2px 12px rgba(0,0,0,0.35)"
-      });
-
-      wrapper.appendChild(caption);
-    });
-
-    Object.assign(captionTop.style, {
-      top: "24px",
-      right: "28px",
-      fontSize: "10px"
-    });
-
-    Object.assign(captionBottom.style, {
-      bottom: "22px",
-      left: "50%",
-      transform: "translateX(-50%)",
-      fontSize: "10px",
-      letterSpacing: "1px",
-      textAlign: "center",
-      whiteSpace: "nowrap"
-    });
-
-    // Small interaction message
     flowerMessage = document.createElement("div");
     flowerMessage.className = "garden-flower-message";
 
@@ -204,21 +156,14 @@ document.addEventListener("DOMContentLoaded", function () {
       backdropFilter: "blur(8px)"
     });
 
-    wrapper.appendChild(flowerMessage);
+    gardenWrap.appendChild(flowerMessage);
   }
 
   function revealGardenCaptions() {
 
-    [captionTop, captionBottom].forEach(function (caption) {
+    if (!gardenWrap) return;
 
-      if (!caption) return;
-
-      caption.style.visibility = "visible";
-
-      requestAnimationFrame(function () {
-        caption.style.opacity = "1";
-      });
-    });
+    gardenWrap.classList.add("garden-active");
   }
 
   function showFlowerMessage(message) {
@@ -227,7 +172,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     flowerMessage.textContent = message;
     flowerMessage.style.opacity = "1";
-    flowerMessage.style.transform = "translateX(-50%) translateY(0)";
+    flowerMessage.style.transform =
+      "translateX(-50%) translateY(0)";
 
     clearTimeout(flowerMessage.hideTimer);
 
@@ -266,6 +212,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const centerMaterial = createMaterial("#ffdc69", 0.45);
 
     // Stem
+
     const stem = new THREE.Mesh(
       new THREE.CylinderGeometry(
         0.025,
@@ -282,6 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
     group.add(stem);
 
     // Leaves
+
     for (let i = 0; i < 2; i++) {
 
       const leaf = new THREE.Mesh(
@@ -302,10 +250,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Flower head
+
     const head = new THREE.Group();
     head.position.y = stemHeight;
 
     // Two layers of petals give the flower more depth.
+
     const petalGeometry = new THREE.SphereGeometry(
       0.19,
       24,
@@ -313,6 +263,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     // Outer petals
+
     for (let i = 0; i < 9; i++) {
 
       const angle = (Math.PI * 2 * i) / 9;
@@ -337,6 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Inner petals
+
     for (let i = 0; i < 7; i++) {
 
       const angle = (Math.PI * 2 * i) / 7;
@@ -359,6 +311,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Flower centre
+
     const center = new THREE.Mesh(
       new THREE.SphereGeometry(0.105, 24, 18),
       centerMaterial
@@ -370,6 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
     group.add(head);
 
     // Store animation and interaction information
+
     const flower = {
       group: group,
       head: head,
@@ -616,6 +570,7 @@ document.addEventListener("DOMContentLoaded", function () {
       );
 
       // Support both older and newer Three.js versions.
+
       if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) {
         renderer.outputColorSpace = THREE.SRGBColorSpace;
       } else if ("outputEncoding" in renderer && THREE.sRGBEncoding) {
@@ -631,10 +586,12 @@ document.addEventListener("DOMContentLoaded", function () {
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       // Smooth canvas entrance
+
       canvas.style.opacity = "0";
       canvas.style.transition = "opacity 2.2s ease";
 
       // Lighting
+
       scene.add(
         new THREE.AmbientLight("#ffffff", 1.05)
       );
@@ -653,6 +610,7 @@ document.addEventListener("DOMContentLoaded", function () {
       scene.add(sunlight);
 
       // Ground
+
       const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(30, 30),
         createMaterial("#559c59")
@@ -665,6 +623,7 @@ document.addEventListener("DOMContentLoaded", function () {
       scene.add(ground);
 
       // Build the scenery
+
       createHills();
       createGrass();
       createSun();
@@ -672,6 +631,7 @@ document.addEventListener("DOMContentLoaded", function () {
       createFireflies();
 
       // Flowers
+
       for (let i = 0; i < 105; i++) {
 
         const x = (Math.random() - 0.5) * 15;
@@ -688,7 +648,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
       resizeGarden();
 
-      // Fade in the canvas after the first frame is ready.
+      // Render the first frame before showing the garden.
+
       renderer.render(scene, camera);
 
       requestAnimationFrame(function () {
@@ -765,6 +726,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     raycaster.setFromCamera(pointer, camera);
 
+    // Check all flower parts, including petals, leaves and centres.
+
     const objects = flowers.map(function (flower) {
       return flower.group;
     });
@@ -789,7 +752,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       canvas.style.cursor = hoveredFlower
         ? "pointer"
-        : "default";
+        : "grab";
     }
   }
 
@@ -806,7 +769,7 @@ document.addEventListener("DOMContentLoaded", function () {
         hoveredFlower = null;
       }
 
-      canvas.style.cursor = "default";
+      canvas.style.cursor = "grab";
     });
 
     canvas.addEventListener("click", function (event) {
@@ -842,6 +805,7 @@ document.addEventListener("DOMContentLoaded", function () {
     gardenTime += delta;
 
     // Gradual flower entrance
+
     flowers.forEach(function (flower) {
 
       const progress = clamp(
@@ -853,9 +817,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const bloom = smoothStep(progress);
 
       // Hover effect
+
       const hoverScale = flower.hover ? 1.13 : 1;
 
       // Click bounce
+
       let clickScale = 1;
 
       if (flower.clicked) {
@@ -885,6 +851,7 @@ document.addEventListener("DOMContentLoaded", function () {
       );
 
       // Gentle movement in the breeze
+
       const sway = Math.sin(
         gardenTime * flower.speed + flower.phase
       );
@@ -898,6 +865,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Fireflies
+
     fireflies.forEach(function (firefly) {
 
       const phase = gardenTime + firefly.phase;
@@ -916,6 +884,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Twinkling stars
+
     stars.forEach(function (star) {
 
       star.mesh.material.opacity =
@@ -925,6 +894,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Sunset slowly becomes night
+
     const nightProgress = clamp(
       (gardenTime - 35) / 50,
       0,
@@ -942,6 +912,7 @@ document.addEventListener("DOMContentLoaded", function () {
     scene.fog.color.copy(sky);
 
     // Sun slowly descends
+
     if (sun) {
 
       sun.position.y =
@@ -974,21 +945,45 @@ document.addEventListener("DOMContentLoaded", function () {
         "Your little garden is waking up…";
     }
 
-    if (!buildGarden()) return;
+    // Build the garden before revealing its container.
+
+    if (!buildGarden()) {
+
+      // Reveal the fallback background if Three.js fails.
+
+      if (gardenWrap) {
+        gardenWrap.classList.remove("garden-hidden");
+      }
+
+      return;
+    }
 
     gardenStarted = true;
     lastTime = 0;
 
+    // Smoothly bring the complete garden into view.
+
+    if (gardenWrap) {
+
+      gardenWrap.classList.remove("garden-hidden");
+
+      requestAnimationFrame(function () {
+        gardenWrap.classList.add("garden-opening");
+      });
+    }
+
+    // Start the animation.
+
     animateGarden();
 
-    // Reveal captions after the garden has begun appearing.
+    // Reveal the original HTML headings after the garden begins appearing.
+
     setTimeout(function () {
-
       revealGardenCaptions();
-
     }, 900);
 
-    // Hide loading message
+    // Hide loading message.
+
     setTimeout(function () {
 
       if (!gardenLoading) return;
@@ -1202,9 +1197,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ==========================================
-  // INITIALIZE CAPTIONS
+  // INITIALIZE GARDEN MESSAGE
   // ==========================================
 
-  createGardenCaptions();
+  createFlowerMessage();
 
 });
