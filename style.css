@@ -1,3 +1,4 @@
+
 :root {
   --bg: #08090d;
   --panel: #101219;
@@ -176,6 +177,12 @@ body {
   transform: translateY(-2px);
 }
 
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
 .micro-note {
   margin-top: 25px;
 
@@ -185,7 +192,7 @@ body {
 }
 
 /* =========================
-   TREE ANIMATION AREA
+   3D FLOWER GARDEN
 ========================= */
 
 .tree-wrap {
@@ -199,14 +206,42 @@ body {
   justify-content: center;
 }
 
+.garden-wrap {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(255, 151, 193, 0.09),
+      transparent 65%
+    );
+}
+
+#treeCanvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  outline: none;
+}
+
 .tree-caption {
   position: absolute;
+  z-index: 2;
+
   top: 4%;
   right: 3%;
 
   font: 9px var(--mono);
   letter-spacing: 0.15em;
-  color: #777783;
+  color: #aaa1b2;
+
+  pointer-events: none;
 }
 
 .tree-caption span {
@@ -214,10 +249,40 @@ body {
   color: #ff9ac8;
 }
 
-#treeCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
+.tree-footnote {
+  position: absolute;
+  z-index: 2;
+
+  bottom: 3%;
+
+  font: 9px var(--mono);
+  color: #aaa1b2;
+  letter-spacing: 0.06em;
+
+  pointer-events: none;
+}
+
+.garden-loading {
+  position: absolute;
+  z-index: 3;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
+  color: #ffb7d5;
+
+  text-align: center;
+  pointer-events: none;
+
+  transition: opacity 0.8s ease;
+}
+
+.garden-loading.hidden {
+  opacity: 0;
 }
 
 .ground-line {
@@ -234,15 +299,6 @@ body {
     rgba(255, 255, 255, 0.5),
     transparent
   );
-}
-
-.tree-footnote {
-  position: absolute;
-  bottom: 3%;
-
-  font: 9px var(--mono);
-  color: #777783;
-  letter-spacing: 0.06em;
 }
 
 /* =========================
@@ -780,73 +836,18 @@ body {
   transform-origin: center center;
 }
 
-.cake-row.row-1 {
-  transform: scaleX(0.85);
-  color: #ffd7eb;
-}
-
-.cake-row.row-2 {
-  transform: scaleX(0.95);
-}
-
-.cake-row.row-3 {
-  transform: scaleX(1.05);
-  color: #d9caff;
-}
-
-.cake-row.row-4 {
-  transform: scaleX(1.08);
-}
-
-.cake-row.row-5 {
-  transform: scaleX(1.12);
-  color: #ffd7eb;
-}
-
-.cake-row.row-6 {
-  transform: scaleX(1.18);
-}
-
-.cake-row.row-7 {
-  transform: scaleX(1.22);
-  color: #d9caff;
-}
-
-.cake-row.row-8 {
-  transform: scaleX(1.25);
-}
-
-.cake-row.row-9 {
-  transform: scaleX(1.3);
-  color: #ffd7eb;
-}
-
-.cake-row.row-10 {
-  transform: scaleX(1.35);
-}
-
-.cake-row.row-11 {
-  transform: scaleX(1.4);
-  color: #d9caff;
-}
-
-.cake-row.row-12 {
-  transform: scaleX(1.45);
-}
-
-.cake-row.row-13 {
-  transform: scaleX(1.5);
-  color: #ffd7eb;
-}
-
-.cake-row.row-14 {
-  transform: scaleX(1.55);
-}
-
-.cake-row.row-15 {
-  transform: scaleX(1.6);
-  color: #d9caff;
-}
+.cake-row.row-1 { transform: scaleX(0.85); color: #ffd7eb; }
+.cake-row.row-2 { transform: scaleX(0.95); }
+.cake-row.row-3 { transform: scaleX(1.05); color: #d9caff; }
+.cake-row.row-4 { transform: scaleX(1.08); }
+.cake-row.row-5 { transform: scaleX(1.12); color: #ffd7eb; }
+.cake-row.row-6 { transform: scaleX(1.18); }
+.cake-row.row-7 { transform: scaleX(1.22); color: #d9caff; }
+.cake-row.row-8 { transform: scaleX(1.25); }
+.cake-row.row-9 { transform: scaleX(1.3); color: #ffd7eb; }
+.cake-row.row-10 { transform: scaleX(1.35); }
+.cake-row.row-11 { transform: scaleX(1.4); color: #d9caff; }
+.cake-row.row-12 { transform: scaleX(1.45); }
 
 /* =========================
    STRAWBERRIES
@@ -854,8 +855,7 @@ body {
 
 .cake-row.row-4::before,
 .cake-row.row-9::after,
-.cake-row.row-12::before,
-.cake-row.row-14::after {
+.cake-row.row-12::before {
   content: "🍓";
 
   position: absolute;
@@ -876,12 +876,9 @@ body {
   left: -27px;
 }
 
-.cake-row.row-9::after,
-.cake-row.row-14::after {
+.cake-row.row-9::after {
   right: -27px;
 }
-
-/* Strawberries beside the candles */
 
 .text-cake-candles::before,
 .text-cake-candles::after {
@@ -914,7 +911,6 @@ body {
 
 .cake-glow {
   position: absolute;
-
   z-index: -1;
 
   left: 15%;
@@ -945,8 +941,6 @@ body {
     transform: translateX(-50%) scale(1.08) rotate(4deg);
   }
 }
-
-/* Hide flames and replace them with smoke */
 
 .multilingual-cake.candles-blown-out .text-cake-candle::before {
   width: 13px;
@@ -994,8 +988,6 @@ body {
   animation: smokeRiseSecond 1.7s ease-out forwards;
 }
 
-/* First smoke wisp */
-
 @keyframes smokeRise {
   0% {
     opacity: 0.85;
@@ -1017,8 +1009,6 @@ body {
     transform: translateX(-55%) translateY(-43px) scale(1.8) rotate(15deg);
   }
 }
-
-/* Second, softer smoke wisp */
 
 @keyframes smokeRiseSecond {
   0% {
@@ -1042,8 +1032,6 @@ body {
   }
 }
 
-/* Stagger smoke slightly between candles */
-
 .text-cake-candle:nth-child(2)::before,
 .text-cake-candle:nth-child(2)::after {
   animation-delay: 0.08s;
@@ -1064,24 +1052,14 @@ body {
   animation-delay: 0.12s;
 }
 
-/* Cake sparkle when candles are blown out */
-
 .multilingual-cake.candles-blown-out {
   animation: cakeSparkle 1s ease-out;
 }
 
 @keyframes cakeSparkle {
-  0% {
-    filter: brightness(1);
-  }
-
-  45% {
-    filter: brightness(1.5);
-  }
-
-  100% {
-    filter: brightness(1);
-  }
+  0% { filter: brightness(1); }
+  45% { filter: brightness(1.5); }
+  100% { filter: brightness(1); }
 }
 
 .birthday-cake-area .primary-btn {
@@ -1204,7 +1182,6 @@ body {
 ========================= */
 
 @media (max-width: 800px) {
-
   .hero {
     grid-template-columns: 1fr;
     padding: 10vh 7vw 12vh;
@@ -1334,64 +1311,58 @@ body {
     font-size: clamp(8px, 2.1vw, 12px);
   }
 
-  .cake-row.row-1 {
-    transform: scaleX(0.9);
+  .cake-row.row-1 { transform: scaleX(0.9); }
+  .cake-row.row-2 { transform: scaleX(0.95); }
+  .cake-row.row-3 { transform: scaleX(1); }
+  .cake-row.row-4 { transform: scaleX(1.03); }
+  .cake-row.row-5 { transform: scaleX(1.06); }
+  .cake-row.row-6 { transform: scaleX(1.1); }
+  .cake-row.row-7 { transform: scaleX(1.12); }
+  .cake-row.row-8 { transform: scaleX(1.15); }
+  .cake-row.row-9 { transform: scaleX(1.18); }
+  .cake-row.row-10 { transform: scaleX(1.2); }
+  .cake-row.row-11 { transform: scaleX(1.22); }
+  .cake-row.row-12 { transform: scaleX(1.24); }
+}
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 480px) {
+  .tree-wrap {
+    height: 410px;
   }
 
-  .cake-row.row-2 {
-    transform: scaleX(0.95);
+  .tree-caption {
+    font-size: 8px;
   }
 
-  .cake-row.row-3 {
-    transform: scaleX(1);
+  .tree-footnote {
+    font-size: 8px;
   }
 
-  .cake-row.row-4 {
-    transform: scaleX(1.03);
+  .intro {
+    font-size: 14px;
   }
 
-  .cake-row.row-5 {
-    transform: scaleX(1.06);
+  .letter {
+    font-size: 14px;
   }
 
-  .cake-row.row-6 {
-    transform: scaleX(1.1);
+  .cake-row {
+    font-size: 7px;
   }
 
-  .cake-row.row-7 {
-    transform: scaleX(1.12);
+  .text-cake-candle {
+    width: 7px;
+    height: 48px;
   }
 
-  .cake-row.row-8 {
-    transform: scaleX(1.15);
-  }
-
-  .cake-row.row-9 {
-    transform: scaleX(1.18);
-  }
-
-  .cake-row.row-10 {
-    transform: scaleX(1.2);
-  }
-
-  .cake-row.row-11 {
-    transform: scaleX(1.22);
-  }
-
-  .cake-row.row-12 {
-    transform: scaleX(1.24);
-  }
-
-  .cake-row.row-13 {
-    transform: scaleX(1.26);
-  }
-
-  .cake-row.row-14 {
-    transform: scaleX(1.28);
-  }
-
-  .cake-row.row-15 {
-    transform: scaleX(1.3);
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }
 
@@ -1400,7 +1371,6 @@ body {
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
