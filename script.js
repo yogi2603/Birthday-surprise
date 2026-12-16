@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
   const canvas = document.getElementById("treeCanvas");
@@ -14,17 +13,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (scrollExploreBtn && memoriesSection) {
     scrollExploreBtn.addEventListener("click", function () {
-      memoriesSection.scrollIntoView({
-        behavior: "smooth"
-      });
+      memoriesSection.scrollIntoView({ behavior: "smooth" });
     });
   }
 
   if (scrollToNoteBtn && noteSection) {
     scrollToNoteBtn.addEventListener("click", function () {
-      noteSection.scrollIntoView({
-        behavior: "smooth"
-      });
+      noteSection.scrollIntoView({ behavior: "smooth" });
     });
   }
 
@@ -69,8 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const rx = Math.min(width * 0.35, 210);
     const ry = Math.min(height * 0.30, 190);
 
-    // Generate flowers
-    for (let i = 0; i < 450; i++) {
+    // Generate a fuller, denser flower canopy
+    for (let i = 0; i < 750; i++) {
       let x, y;
 
       do {
@@ -84,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
       flowers.push({
         x: cx + x * rx,
         y: cy + y * ry,
-        size: 1 + Math.random() * 1.5,
+        size: 1.8 + Math.random() * 1.8,
         color: colors[Math.floor(Math.random() * colors.length)],
         delay: Math.random() * 1.6,
         angle: Math.random() * 6.28
@@ -267,6 +262,7 @@ document.addEventListener("DOMContentLoaded", function () {
       0
     );
 
+    // Draw flowers over the branches
     flowers.forEach(function (flower) {
 
       const opacity = Math.min(
@@ -406,12 +402,12 @@ document.addEventListener("DOMContentLoaded", function () {
       blowCandlesBtn.disabled = true;
       blowCandlesBtn.textContent = "Candles blown out! ♡";
 
-      // Trigger smoke and cake sparkle
+      // Trigger candle animation
       if (cakePlaceholder) {
         cakePlaceholder.classList.add("candles-blown-out");
       }
 
-      // Give the smoke animation time to finish
+      // Give the animation time to finish
       setTimeout(function () {
 
         if (birthdayCakeArea) {
