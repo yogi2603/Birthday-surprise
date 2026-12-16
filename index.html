@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -24,12 +22,10 @@
   </header>
 
   <main>
-
     <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> A SMALL BIRTHDAY SURPRISE</p>
-
         <h1>For your<br><em>Shivani!</em></h1>
 
         <p class="intro">
@@ -45,18 +41,19 @@
         </p>
       </div>
 
-      <div class="tree-wrap">
+      <!-- 3D FLOWER GARDEN -->
+      <div class="tree-wrap garden-wrap">
         <div class="tree-caption">
-          GROWING A LITTLE HAPPINESS <span>✦</span>
+          A LITTLE GARDEN OF HAPPINESS <span>✦</span>
         </div>
 
         <canvas
           id="treeCanvas"
-          aria-label="An animated tree blossoming into a heart-shaped canopy of colorful flowers">
+          aria-label="A colourful 3D flower garden beneath a changing sunset and starry night sky">
         </canvas>
 
-        <div class="ground-line"></div>
-        <div class="tree-footnote">one flower for every little reason to smile</div>
+        <div class="tree-footnote">a little world filled with flowers</div>
+        <div class="garden-loading" id="gardenLoading">Your little garden is waking up…</div>
       </div>
 
       <button class="scroll-cue" id="scrollExploreBtn" type="button">
@@ -64,10 +61,8 @@
       </button>
     </section>
 
-
     <!-- MEMORIES SECTION -->
     <section class="memories section-hidden" id="memories">
-
       <div class="memories-header">
         <div class="section-heading">
           <h2>A little something<br><em>worth remembering.</em></h2>
@@ -79,7 +74,6 @@
       </div>
 
       <div class="memory-grid" id="memoryGrid">
-
         <article class="memory-card">
           <div class="memory-icon">♡</div>
           <h3>The person you are</h3>
@@ -87,16 +81,13 @@
             I'll always appreciate how you listened to me and made me feel like I could talk to you about anything. You were the first person who genuinely made me feel like my opinions mattered, and that's something I'll always appreciate. Even the smallest conversations with you meant a lot, and you have such a genuinely kind heart. I'm glad I got to know that side of you!
           </p>
         </article>
-
       </div>
     </section>
-
 
     <!-- BIRTHDAY NOTE SECTION -->
     <section class="note-section section-hidden" id="note">
       <div class="note-card">
         <div class="note-flower">✿</div>
-
         <h2>A wish for <em>you.</em></h2>
 
         <p class="letter">
@@ -114,15 +105,10 @@
       </div>
     </section>
 
-
     <!-- CHOPPER BIRTHDAY FINALE -->
     <section class="chopper-section section-hidden" id="chopper">
-
       <div class="chopper-container">
-
-        <p class="eyebrow">
-          <span class="pulse"></span> ONE LAST LITTLE SURPRISE
-        </p>
+        <p class="eyebrow"><span class="pulse"></span> ONE LAST LITTLE SURPRISE</p>
 
         <h2 class="chopper-heading">
           A little birthday magic<br>
@@ -130,8 +116,6 @@
         </h2>
 
         <div class="chopper-scene">
-
-          <!-- CHOPPER HOLDING THE CAKE -->
           <div class="chopper-character">
             <img
               src="chopper-cake.png"
@@ -141,9 +125,7 @@
             />
           </div>
 
-          <!-- CHOPPER DIALOGUE -->
           <div class="chopper-dialogue" id="chopperDialogue">
-
             <div class="dialogue-header">
               <span class="dialogue-heart">♡</span>
               <span>Chopper</span>
@@ -153,24 +135,15 @@
               Happy birthday, Shivani! I brought you something! 🎂
             </p>
 
-            <button
-              class="primary-btn"
-              id="chopperNextBtn"
-              type="button"
-            >
+            <button class="primary-btn" id="chopperNextBtn" type="button">
               Next <span>→</span>
             </button>
-
           </div>
-
         </div>
-
 
         <!-- MULTILINGUAL BIRTHDAY CAKE -->
         <div class="birthday-cake-area" id="birthdayCakeArea">
-
           <h3>Make a wish! ✨</h3>
-
           <p>
             It's a special birthday cake, made with lots of love and strawberries! 🍓
           </p>
@@ -179,8 +152,6 @@
             class="cake-placeholder multilingual-cake"
             aria-label="A birthday cake made from birthday wishes in 15 languages"
           >
-
-            <!-- FIVE CANDLES -->
             <div class="text-cake-candles" aria-hidden="true">
               <span class="text-cake-candle"></span>
               <span class="text-cake-candle"></span>
@@ -189,148 +160,78 @@
               <span class="text-cake-candle"></span>
             </div>
 
-
-            <!-- BIRTHDAY WISHES IN 15 LANGUAGES -->
             <div class="text-cake">
-
               <div class="cake-row row-1">
-                <span>Happy Birthday</span>
-                <span>Feliz Cumpleaños</span>
-                <span>生日快乐</span>
+                <span>Happy Birthday</span><span>Feliz Cumpleaños</span><span>生日快乐</span>
               </div>
-
               <div class="cake-row row-2">
-                <span>Joyeux Anniversaire</span>
-                <span>お誕生日おめでとう</span>
-                <span>생일 축하해</span>
+                <span>Joyeux Anniversaire</span><span>お誕生日おめでとう</span><span>생일 축하해</span>
               </div>
-
               <div class="cake-row row-3">
-                <span>Gelukkige verjaardag</span>
-                <span>Wszystkiego najlepszego</span>
-                <span>Selamat Ulang Tahun</span>
+                <span>Gelukkige verjaardag</span><span>Wszystkiego najlepszego</span><span>Selamat Ulang Tahun</span>
               </div>
-
               <div class="cake-row row-4">
-                <span>Happy Birthday</span>
-                <span>Χρόνια πολλά</span>
-                <span>Feliz Aniversário</span>
-                <span>С днём рождения</span>
+                <span>Happy Birthday</span><span>Χρόνια πολλά</span><span>Feliz Aniversário</span><span>С днём рождения</span>
               </div>
-
               <div class="cake-row row-5">
-                <span>जन्मदिन मुबारक हो</span>
-                <span>Buon Compleanno</span>
-                <span>生日快乐</span>
-                <span>Chúc mừng sinh nhật</span>
+                <span>जन्मदिन मुबारक हो</span><span>Buon Compleanno</span><span>生日快乐</span><span>Chúc mừng sinh nhật</span>
               </div>
-
               <div class="cake-row row-6">
-                <span>Alles Gute zum Geburtstag</span>
-                <span>Happy Birthday</span>
-                <span>생일 축하해</span>
+                <span>Alles Gute zum Geburtstag</span><span>Happy Birthday</span><span>생일 축하해</span>
               </div>
-
               <div class="cake-row row-7">
-                <span>இனிய பிறந்தநாள் வாழ்த்துகள்</span>
-                <span>Gelukkige verjaardag</span>
-                <span>Joyeux Anniversaire</span>
+                <span>இனிய பிறந்தநாள் வாழ்த்துகள்</span><span>Gelukkige verjaardag</span><span>Joyeux Anniversaire</span>
               </div>
-
               <div class="cake-row row-8">
-                <span>С днём рождения</span>
-                <span>عيد ميلاد سعيد</span>
-                <span>Wszystkiego najlepszego</span>
-                <span>Buon Compleanno</span>
+                <span>С днём рождения</span><span>عيد ميلاد سعيد</span><span>Wszystkiego najlepszego</span><span>Buon Compleanno</span>
               </div>
-
               <div class="cake-row row-9">
-                <span>Feliz Aniversário</span>
-                <span>お誕生日おめでとう</span>
-                <span>जन्मदिन मुबारक हो</span>
-                <span>Selamat Ulang Tahun</span>
+                <span>Feliz Aniversário</span><span>お誕生日おめでとう</span><span>जन्मदिन मुबारक हो</span><span>Selamat Ulang Tahun</span>
               </div>
-
               <div class="cake-row row-10">
-                <span>Happy Birthday</span>
-                <span>Chúc mừng sinh nhật</span>
-                <span>Gelukkige verjaardag</span>
-                <span>Χρόνια πολλά</span>
+                <span>Happy Birthday</span><span>Chúc mừng sinh nhật</span><span>Gelukkige verjaardag</span><span>Χρόνια πολλά</span>
               </div>
-
               <div class="cake-row row-11">
-                <span>Feliz Cumpleaños</span>
-                <span>Alles Gute zum Geburtstag</span>
-                <span>Joyeux Anniversaire</span>
-                <span>عيد ميلاد سعيد</span>
+                <span>Feliz Cumpleaños</span><span>Alles Gute zum Geburtstag</span><span>Joyeux Anniversaire</span><span>عيد ميلاد سعيد</span>
               </div>
-
               <div class="cake-row row-12">
-                <span>இனிய பிறந்தநாள் வாழ்த்துகள்</span>
-                <span>Buon Compleanno</span>
-                <span>Wszystkiego najlepszego</span>
-                <span>Feliz Aniversário</span>
+                <span>இனிய பிறந்தநாள் வாழ்த்துகள்</span><span>Buon Compleanno</span><span>Wszystkiego najlepszego</span><span>Feliz Aniversário</span>
               </div>
-
             </div>
 
-
-            <!-- STRAWBERRY DECORATIONS -->
             <div class="cake-strawberries" aria-hidden="true">
-              <span>🍓</span>
-              <span>🍓</span>
-              <span>🍓</span>
-              <span>🍓</span>
+              <span>🍓</span><span>🍓</span><span>🍓</span><span>🍓</span>
             </div>
-
-            <!-- CAKE GLOW -->
             <div class="cake-glow" aria-hidden="true"></div>
-
           </div>
 
-
-          <button
-            class="primary-btn"
-            id="blowCandlesBtn"
-            type="button"
-            hidden
-          >
+          <button class="primary-btn" id="blowCandlesBtn" type="button" hidden>
             Blow out the candles ♡
           </button>
-
         </div>
-
 
         <!-- CELEBRATION MESSAGE -->
         <div class="chopper-celebration" id="chopperCelebration" hidden>
-
           <h2>Yayyy!! ♡</h2>
-
-          <p>
-            I hope your wish comes true! Happy birthday!!
-          </p>
+          <p>I hope your wish comes true! Happy birthday!!</p>
 
           <div class="final-birthday-message">
             <h2>Happy Birthday, <em>Shivani!</em></h2>
-            <p>
-              May this year bring you more happiness than you can imagine. ♡
-            </p>
+            <p>May this year bring you more happiness than you can imagine. ♡</p>
           </div>
-
         </div>
-
       </div>
     </section>
-
 
     <!-- FOOTER -->
     <footer class="footer section-hidden" id="footer">
       <span>A LITTLE PAGE, MADE WITH CARE</span>
       <span>TAKE CARE, ALWAYS!</span>
     </footer>
-
   </main>
 
+  <!-- Three.js powers only the flower-garden canvas. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
