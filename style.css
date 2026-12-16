@@ -196,24 +196,31 @@ button {
 }
 
 /* ==========================================
-   3D FLOWER GARDEN
+   3D IMMERSIVE FLOWER GARDEN
 ========================================== */
 
 .tree-wrap {
   position: relative;
   width: 100%;
-  height: min(660px, 72vh);
-  min-height: 420px;
+  height: clamp(520px, 78vh, 820px);
+  min-height: 480px;
   overflow: hidden;
-  border-radius: 14px;
-  background: #f2a47e;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    #f7a68e 0%,
+    #f9c5a0 42%,
+    #d6e9b8 100%
+  );
   isolation: isolate;
-  box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.35),
+    0 0 45px rgba(255,180,190,0.08);
 }
 
 .garden-wrap {
   opacity: 0;
-  transform: translateY(35px) scale(0.985);
+  transform: translateY(35px) scale(0.97);
   animation: gardenFrameEnter 1.5s cubic-bezier(.2,.75,.25,1) forwards;
   animation-delay: 0.25s;
 }
@@ -233,10 +240,19 @@ button {
   display: block;
   z-index: 1;
   outline: none;
-  touch-action: pan-y;
+
+  /* Mouse and touch camera movement */
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* Caption and footnote sit ABOVE the canvas */
+#treeCanvas:active {
+  cursor: grabbing;
+}
+
+/* Caption */
 
 .tree-caption {
   position: absolute;
@@ -248,7 +264,7 @@ button {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
   letter-spacing: 2px;
-  text-shadow: 0 2px 12px rgba(75,35,40,0.45);
+  text-shadow: 0 2px 12px rgba(75,35,40,0.55);
   pointer-events: none;
   opacity: 0;
   transform: translateY(-8px);
@@ -259,6 +275,8 @@ button {
   color: #fff1a6;
   margin-left: 8px;
 }
+
+/* Footnote */
 
 .tree-footnote {
   position: absolute;
@@ -271,20 +289,22 @@ button {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
   letter-spacing: 1px;
-  text-shadow: 0 2px 12px rgba(75,35,40,0.5);
+  text-shadow: 0 2px 12px rgba(75,35,40,0.55);
   pointer-events: none;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 1s ease, transform 1s ease;
 }
 
-/* JS adds garden-active when the garden starts */
+/* Show headings after garden opens */
 
 .garden-wrap.garden-active .tree-caption,
 .garden-wrap.garden-active .tree-footnote {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Loading message */
 
 .garden-loading {
   position: absolute;
@@ -302,6 +322,8 @@ button {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
+
+/* Scroll cue */
 
 .scroll-cue {
   position: absolute;
