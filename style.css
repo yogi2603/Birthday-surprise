@@ -582,7 +582,6 @@ body {
   align-items: center;
   text-align: center;
 
-  /* No rectangular panel behind the cake */
   background: transparent;
   border: none;
   border-radius: 0;
@@ -629,8 +628,6 @@ body {
   border-radius: 0;
   box-shadow: none;
 }
-
-/* Remove any old cake-shaped graphics */
 
 .multilingual-cake::before,
 .multilingual-cake::after {
@@ -782,11 +779,6 @@ body {
 
   transform-origin: center center;
 }
-
-/* 
-   Each row is stretched to create the
-   sloping sides of the text cake.
-*/
 
 .cake-row.row-1 {
   transform: scaleX(0.85);
@@ -954,11 +946,125 @@ body {
   }
 }
 
-.multilingual-cake.candles-blown-out .text-cake-candle::before,
-.multilingual-cake.candles-blown-out .text-cake-candle::after {
+/* Hide flames and replace them with smoke */
+
+.multilingual-cake.candles-blown-out .text-cake-candle::before {
+  width: 13px;
+  height: 17px;
+  top: -20px;
+
+  border-radius: 50% 50% 45% 45%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 235, 245, 0.65),
+    rgba(170, 175, 190, 0.3) 55%,
+    transparent 75%
+  );
+
+  box-shadow:
+    0 -5px 8px rgba(220, 220, 235, 0.12),
+    3px -10px 10px rgba(190, 195, 210, 0.12);
+
+  filter: blur(1.5px);
+
   opacity: 0;
-  animation: none;
+
+  animation: smokeRise 1.5s ease-out forwards;
 }
+
+.multilingual-cake.candles-blown-out .text-cake-candle::after {
+  width: 9px;
+  height: 12px;
+  top: -17px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 235, 245, 0.45),
+    rgba(170, 175, 190, 0.18) 60%,
+    transparent 80%
+  );
+
+  filter: blur(1.5px);
+
+  opacity: 0;
+
+  animation: smokeRiseSecond 1.7s ease-out forwards;
+}
+
+/* First smoke wisp */
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.85;
+    transform: translateX(-50%) translateY(0) scale(0.45) rotate(-8deg);
+  }
+
+  30% {
+    opacity: 0.7;
+    transform: translateX(-65%) translateY(-10px) scale(0.9) rotate(8deg);
+  }
+
+  65% {
+    opacity: 0.4;
+    transform: translateX(-35%) translateY(-25px) scale(1.35) rotate(-12deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-55%) translateY(-43px) scale(1.8) rotate(15deg);
+  }
+}
+
+/* Second, softer smoke wisp */
+
+@keyframes smokeRiseSecond {
+  0% {
+    opacity: 0.7;
+    transform: translateX(-50%) translateY(0) scale(0.4);
+  }
+
+  35% {
+    opacity: 0.5;
+    transform: translateX(-20%) translateY(-13px) scale(1);
+  }
+
+  70% {
+    opacity: 0.25;
+    transform: translateX(-75%) translateY(-29px) scale(1.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-45%) translateY(-48px) scale(1.9);
+  }
+}
+
+/* Stagger smoke slightly between candles */
+
+.text-cake-candle:nth-child(2)::before,
+.text-cake-candle:nth-child(2)::after {
+  animation-delay: 0.08s;
+}
+
+.text-cake-candle:nth-child(3)::before,
+.text-cake-candle:nth-child(3)::after {
+  animation-delay: 0.16s;
+}
+
+.text-cake-candle:nth-child(4)::before,
+.text-cake-candle:nth-child(4)::after {
+  animation-delay: 0.05s;
+}
+
+.text-cake-candle:nth-child(5)::before,
+.text-cake-candle:nth-child(5)::after {
+  animation-delay: 0.12s;
+}
+
+/* Cake sparkle when candles are blown out */
 
 .multilingual-cake.candles-blown-out {
   animation: cakeSparkle 1s ease-out;
