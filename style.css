@@ -642,7 +642,7 @@ body {
 }
 
 /* =========================
-   CSS STRAWBERRY BIRTHDAY CAKE
+   SIMPLE BIRTHDAY CAKE
 ========================= */
 
 .cake-placeholder {
@@ -674,7 +674,7 @@ body {
   box-shadow: 0 10px 20px rgba(0,0,0,.25), inset 0 -8px 12px rgba(179,113,139,.15);
 }
 
-/* Frosting and cake top */
+/* Plain frosting and cake top */
 
 .cake-placeholder::after {
   content: "";
@@ -686,11 +686,7 @@ body {
   width: 183px;
   height: 29px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 25% 50%, #ff8dbb 0 5px, transparent 6px),
-    radial-gradient(circle at 50% 35%, #ff8dbb 0 5px, transparent 6px),
-    radial-gradient(circle at 73% 45%, #ff8dbb 0 5px, transparent 6px),
-    linear-gradient(180deg, #fff9fb, #f5dce7);
+  background: linear-gradient(180deg, #fff9fb, #f5dce7);
   box-shadow: 0 3px 8px rgba(0,0,0,.1), inset 0 -3px 5px rgba(224,161,187,.2);
 }
 
