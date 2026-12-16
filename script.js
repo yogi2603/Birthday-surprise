@@ -1,15 +1,23 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
+  // ==========================================
+  // ELEMENTS
+  // ==========================================
+
   const canvas = document.getElementById("treeCanvas");
-  const ctx = canvas ? canvas.getContext("2d") : null;
+  const gardenLoading = document.getElementById("gardenLoading");
+  const beginBtn = document.getElementById("beginBtn");
 
-  const button = document.getElementById("beginBtn");
-
-  // Scroll buttons
   const scrollExploreBtn = document.getElementById("scrollExploreBtn");
   const scrollToNoteBtn = document.getElementById("scrollToNoteBtn");
+
   const memoriesSection = document.getElementById("memories");
   const noteSection = document.getElementById("note");
+
+  // ==========================================
+  // SCROLL BUTTONS
+  // ==========================================
 
   if (scrollExploreBtn && memoriesSection) {
     scrollExploreBtn.addEventListener("click", function () {
@@ -27,324 +35,682 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Background birthday music
+  // ==========================================
+  // BACKGROUND BIRTHDAY MUSIC
+  // ==========================================
+
   const music = new Audio("birthday-instrumental.mp3.mp3");
+
   music.loop = true;
   music.volume = 0.5;
 
   let musicStarted = false;
 
-  const colors = [
-    "#ff5fa2", "#ff8fc2", "#ffbd54",
-    "#ffdf76", "#d68bff", "#ff466e",
-    "#f5a4dc", "#fff0a6"
-  ];
+  // ==========================================
+  // THREE.JS FLOWER GARDEN
+  // ==========================================
 
-  let flowers = [];
-  let sparkles = [];
-  let width, height;
-  let animationStart = null;
-  let hasStarted = false;
+  let renderer;
+  let scene;
+  let camera;
+  let gardenStarted = false;
+  let animationFrame;
 
-  function resizeCanvas() {
-    if (!canvas || !ctx) return;
+  const flowers = [];
+  const fireflies = [];
+  const stars = [];
 
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let sun;
+  let sky;
+  let gardenTime = 0;
 
-    width = rect.width;
-    height = rect.height;
+  const THREE_AVAILABLE = typeof THREE !== "undefined";
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+  function createMaterial(color, roughness = 0.8) {
+    return new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: roughness
+    });
+  }
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function createSphere(scene, material, x, y, z, sx, sy, sz) {
+    const geometry = new THREE.SphereGeometry(1, 16, 12);
 
-    flowers = [];
-    sparkles = [];
+    const mesh = new THREE.Mesh(geometry, material);
 
-    // =========================
-    // GENERATE FULLER FLOWER CANOPY
-    // =========================
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sz);
 
-    const cx = width / 2;
-    const cy = height * 0.36;
+    scene.add(mesh);
 
-    // Expand the flower canopy to cover more branches
-    const rx = Math.min(width * 0.46, 290);
-    const ry = Math.min(height * 0.38, 245);
+    return mesh;
+  }
 
-    // Generate flowers across the expanded canopy
-    for (let i = 0; i < 700; i++) {
+  // Create a stem between two points
+  function createStem(group, start, end, material, thickness) {
 
-      let x, y;
+    const direction = new THREE.Vector3().subVectors(end, start);
+    const length = direction.length();
 
-      do {
-        x = Math.random() * 2 - 1;
-        y = Math.random() * 2 - 1;
-      } while (
-        Math.pow(x * x + y * y - 1, 3) -
-        x * x * y * y * y > 0
+    const geometry = new THREE.CylinderGeometry(
+      thickness * 0.65,
+      thickness,
+      length,
+      7
+    );
+
+    const stem = new THREE.Mesh(geometry, material);
+
+    stem.position.copy(start).add(end).multiplyScalar(0.5);
+
+    stem.quaternion.setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0),
+      direction.normalize()
+    );
+
+    group.add(stem);
+
+    return stem;
+  }
+
+  // ==========================================
+  // CREATE ONE FLOWER
+  // ==========================================
+
+  function createFlower(x, z, scale, petalColor) {
+
+    const group = new THREE.Group();
+
+    group.position.set(x, 0, z);
+    group.scale.setScalar(scale);
+
+    const stemMaterial = createMaterial("#397b51");
+    const leafMaterial = createMaterial("#62a66c");
+    const petalMaterial = createMaterial(petalColor);
+    const centerMaterial = createMaterial("#ffe08a");
+
+    const stemHeight = 0.65 + Math.random() * 0.65;
+
+    // Stem
+    const stem = new THREE.Mesh(
+      new THREE.CylinderGeometry(
+        0.025,
+        0.035,
+        stemHeight,
+        8
+      ),
+      stemMaterial
+    );
+
+    stem.position.y = stemHeight / 2;
+
+    group.add(stem);
+
+    // Leaves
+    for (let i = 0; i < 2; i++) {
+
+      const leaf = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 12, 8),
+        leafMaterial
       );
 
-      flowers.push({
-        x: cx + x * rx,
-        y: cy + y * ry,
-        size: 1.3 + Math.random() * 1.8,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        delay: Math.random() * 1.6,
-        angle: Math.random() * 6.28
-      });
+      leaf.position.set(
+        i === 0 ? -0.12 : 0.12,
+        stemHeight * (0.35 + i * 0.2),
+        0
+      );
+
+      leaf.scale.set(0.2, 0.055, 0.09);
+
+      leaf.rotation.z = i === 0 ? -0.4 : 0.4;
+
+      group.add(leaf);
     }
 
-    // Generate finishing sparkles
-    for (let i = 0; i < 22; i++) {
-      sparkles.push({
-        x: Math.random() * width,
-        y: Math.random() * height * 0.75,
-        size: 1 + Math.random() * 2,
+    // Flower petals
+    const flowerHead = new THREE.Group();
+
+    flowerHead.position.y = stemHeight;
+
+    const petalGeometry = new THREE.SphereGeometry(
+      0.19,
+      14,
+      10
+    );
+
+    for (let i = 0; i < 6; i++) {
+
+      const angle = (Math.PI * 2 * i) / 6;
+
+      const petal = new THREE.Mesh(
+        petalGeometry,
+        petalMaterial
+      );
+
+      petal.position.set(
+        Math.cos(angle) * 0.19,
+        0,
+        Math.sin(angle) * 0.19
+      );
+
+      petal.scale.set(1, 0.75, 0.65);
+
+      flowerHead.add(petal);
+    }
+
+    // Flower centre
+    const center = new THREE.Mesh(
+      new THREE.SphereGeometry(0.13, 16, 12),
+      centerMaterial
+    );
+
+    flowerHead.add(center);
+
+    group.add(flowerHead);
+
+    scene.add(group);
+
+    flowers.push({
+      group: group,
+      head: flowerHead,
+      originalY: flowerHead.position.y,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.8 + Math.random() * 0.8
+    });
+  }
+
+  // ==========================================
+  // CREATE GRASS
+  // ==========================================
+
+  function createGrass() {
+
+    const grassMaterial = createMaterial("#477e50");
+
+    const grassGeometry = new THREE.ConeGeometry(
+      0.045,
+      0.35,
+      5
+    );
+
+    for (let i = 0; i < 260; i++) {
+
+      const grass = new THREE.Mesh(
+        grassGeometry,
+        grassMaterial
+      );
+
+      grass.position.set(
+        (Math.random() - 0.5) * 18,
+        0.15,
+        (Math.random() - 0.5) * 14
+      );
+
+      grass.rotation.z = (Math.random() - 0.5) * 0.35;
+
+      grass.scale.y = 0.5 + Math.random();
+
+      scene.add(grass);
+    }
+  }
+
+  // ==========================================
+  // CREATE HILLS
+  // ==========================================
+
+  function createHills() {
+
+    const hillMaterial1 = createMaterial("#527f67");
+    const hillMaterial2 = createMaterial("#719b78");
+
+    createSphere(
+      scene,
+      hillMaterial1,
+      -5,
+      -1.5,
+      -5,
+      7,
+      2,
+      4
+    );
+
+    createSphere(
+      scene,
+      hillMaterial2,
+      5,
+      -1.7,
+      -6,
+      8,
+      2.2,
+      4
+    );
+
+    createSphere(
+      scene,
+      hillMaterial1,
+      0,
+      -1.8,
+      -10,
+      10,
+      2.5,
+      4
+    );
+  }
+
+  // ==========================================
+  // CREATE SUN
+  // ==========================================
+
+  function createSun() {
+
+    const sunMaterial = new THREE.MeshBasicMaterial({
+      color: "#ffcf8c"
+    });
+
+    sun = new THREE.Mesh(
+      new THREE.SphereGeometry(0.85, 32, 24),
+      sunMaterial
+    );
+
+    sun.position.set(4, 5.5, -9);
+
+    scene.add(sun);
+
+    const glow = new THREE.Mesh(
+      new THREE.SphereGeometry(1.2, 24, 16),
+      new THREE.MeshBasicMaterial({
+        color: "#ffbd85",
+        transparent: true,
+        opacity: 0.15
+      })
+    );
+
+    glow.position.copy(sun.position);
+
+    scene.add(glow);
+  }
+
+  // ==========================================
+  // CREATE STARS
+  // ==========================================
+
+  function createStars() {
+
+    const starMaterial = new THREE.MeshBasicMaterial({
+      color: "#fff3d6"
+    });
+
+    for (let i = 0; i < 100; i++) {
+
+      const star = new THREE.Mesh(
+        new THREE.SphereGeometry(
+          0.025 + Math.random() * 0.025,
+          8,
+          8
+        ),
+        starMaterial
+      );
+
+      star.position.set(
+        (Math.random() - 0.5) * 24,
+        3 + Math.random() * 9,
+        -8 - Math.random() * 8
+      );
+
+      scene.add(star);
+
+      stars.push({
+        mesh: star,
         phase: Math.random() * Math.PI * 2
       });
     }
   }
 
-  // Smooth animation curve
-  function ease(t) {
-    return t * t * (3 - 2 * t);
-  }
+  // ==========================================
+  // CREATE FIREFLIES
+  // ==========================================
 
-  // Gradually grow each branch
-  function drawBranch(x, y, length, angle, depth, progress, level) {
+  function createFireflies() {
 
-    if (depth === 0) return;
-
-    const start = level * 0.085;
-
-    const growth = Math.max(
-      0,
-      Math.min(1, (progress - start) / 0.48)
-    );
-
-    if (growth <= 0) return;
-
-    const t = ease(growth);
-
-    const endX = x + Math.cos(angle) * length;
-    const endY = y + Math.sin(angle) * length;
-
-    const controlX = x + Math.cos(angle) * length * 0.5;
-    const controlY = y + Math.sin(angle) * length * 0.5;
-
-    const curveX =
-      (1 - t) * (1 - t) * x +
-      2 * (1 - t) * t * controlX +
-      t * t * endX;
-
-    const curveY =
-      (1 - t) * (1 - t) * y +
-      2 * (1 - t) * t * controlY +
-      t * t * endY;
-
-    const subControlX = x + (controlX - x) * t;
-    const subControlY = y + (controlY - y) * t;
-
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-
-    ctx.quadraticCurveTo(
-      subControlX,
-      subControlY,
-      curveX,
-      curveY
-    );
-
-    ctx.strokeStyle = "#c77c9c";
-    ctx.lineWidth = depth * 1.1;
-    ctx.lineCap = "round";
-    ctx.stroke();
-
-    if (growth > 0.88) {
-
-      drawBranch(
-        endX, endY,
-        length * 0.72,
-        angle - 0.55,
-        depth - 1,
-        progress,
-        level + 1
-      );
-
-      drawBranch(
-        endX, endY,
-        length * 0.72,
-        angle + 0.55,
-        depth - 1,
-        progress,
-        level + 1
-      );
-    }
-  }
-
-  // Draw individual flowers
-  function drawFlower(f, opacity) {
-
-    ctx.save();
-
-    ctx.translate(f.x, f.y);
-    ctx.rotate(f.angle);
-    ctx.globalAlpha = opacity;
-
-    for (let i = 0; i < 5; i++) {
-
-      ctx.rotate(Math.PI * 2 / 5);
-
-      ctx.beginPath();
-
-      ctx.ellipse(
-        0, -3 * f.size,
-        2 * f.size,
-        3 * f.size,
-        0, 0, Math.PI * 2
-      );
-
-      ctx.fillStyle = f.color;
-      ctx.fill();
-    }
-
-    ctx.beginPath();
-    ctx.arc(0, 0, f.size, 0, Math.PI * 2);
-
-    ctx.fillStyle = "#fff0b5";
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  // Gentle golden finishing sparkles
-  function drawSparkles(elapsed) {
-
-    const progress = Math.min(
-      1,
-      Math.max(0, (elapsed - 4.1) / 1.1)
-    );
-
-    sparkles.forEach(function (s) {
-
-      const opacity =
-        progress *
-        (0.35 + 0.45 * Math.sin(elapsed * 2 + s.phase));
-
-      ctx.save();
-
-      ctx.globalAlpha = Math.max(0, opacity);
-      ctx.fillStyle = "#ffe6a1";
-
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
+    const fireflyMaterial = new THREE.MeshBasicMaterial({
+      color: "#fff2a8"
     });
+
+    for (let i = 0; i < 24; i++) {
+
+      const firefly = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 8, 8),
+        fireflyMaterial
+      );
+
+      const x = (Math.random() - 0.5) * 12;
+      const y = 0.5 + Math.random() * 3;
+      const z = (Math.random() - 0.5) * 9;
+
+      firefly.position.set(x, y, z);
+
+      scene.add(firefly);
+
+      fireflies.push({
+        mesh: firefly,
+        origin: new THREE.Vector3(x, y, z),
+        phase: Math.random() * Math.PI * 2
+      });
+    }
   }
 
-  // Main tree animation
-  function animate(timestamp) {
+  // ==========================================
+  // BUILD THE GARDEN
+  // ==========================================
 
-    if (!animationStart) animationStart = timestamp;
+  function buildGarden() {
 
-    const elapsed = (timestamp - animationStart) / 1000;
+    if (!canvas || !THREE_AVAILABLE) {
+      console.error("Three.js could not be loaded.");
+      if (gardenLoading) {
+        gardenLoading.textContent = "The garden couldn't wake up. Please refresh the page.";
+      }
+      return false;
+    }
 
-    ctx.clearRect(0, 0, width, height);
+    try {
 
-    const cx = width / 2;
-    const base = height * 0.84;
+      scene = new THREE.Scene();
 
-    const treeProgress = ease(
-      Math.min(1, elapsed / 3)
-    );
+      sky = new THREE.Color("#f4a77c");
 
-    drawBranch(
-      cx,
-      base,
-      Math.min(height * 0.23, 150),
-      -Math.PI / 2,
-      8,
-      treeProgress,
-      0
-    );
+      scene.background = sky;
 
+      scene.fog = new THREE.Fog("#f4a77c", 12, 30);
+
+      camera = new THREE.PerspectiveCamera(
+        45,
+        1,
+        0.1,
+        100
+      );
+
+      camera.position.set(0, 5.5, 13);
+
+      camera.lookAt(0, 1.5, -1);
+
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: true,
+        alpha: false
+      });
+
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, 2)
+      );
+
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(
+        "#ffffff",
+        1.15
+      );
+
+      scene.add(ambientLight);
+
+      const sunlight = new THREE.DirectionalLight(
+        "#ffe0b5",
+        1.8
+      );
+
+      sunlight.position.set(-5, 9, 5);
+
+      sunlight.castShadow = true;
+
+      scene.add(sunlight);
+
+      // Ground
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        createMaterial("#426d4b")
+      );
+
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.05;
+
+      ground.receiveShadow = true;
+
+      scene.add(ground);
+
+      // Garden scenery
+      createHills();
+      createGrass();
+      createSun();
+      createStars();
+      createFireflies();
+
+      // Flower colours
+      const flowerColors = [
+        "#ff75a9",
+        "#ffb5d1",
+        "#ffd36e",
+        "#c69aff",
+        "#fff0a8",
+        "#ff8c80",
+        "#f7a5e8",
+        "#ffffff"
+      ];
+
+      // Arrange flowers in the foreground and middle ground
+      for (let i = 0; i < 85; i++) {
+
+        const x = (Math.random() - 0.5) * 13;
+        const z = Math.random() * 8 - 1;
+
+        const scale = 0.55 + Math.random() * 0.75;
+
+        const color = flowerColors[
+          Math.floor(Math.random() * flowerColors.length)
+        ];
+
+        createFlower(x, z, scale, color);
+      }
+
+      resizeGarden();
+
+      return true;
+
+    } catch (error) {
+
+      console.error("Garden initialization failed:", error);
+
+      if (gardenLoading) {
+        gardenLoading.textContent = "Something went wrong while waking up the garden.";
+      }
+
+      return false;
+    }
+  }
+
+  // ==========================================
+  // RESIZE GARDEN
+  // ==========================================
+
+  function resizeGarden() {
+
+    if (!renderer || !camera || !canvas) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const width = Math.max(1, rect.width);
+    const height = Math.max(1, rect.height);
+
+    renderer.setSize(width, height, false);
+
+    camera.aspect = width / height;
+
+    camera.updateProjectionMatrix();
+  }
+
+  window.addEventListener("resize", resizeGarden);
+
+  // ==========================================
+  // ANIMATE THE GARDEN
+  // ==========================================
+
+  function animateGarden() {
+
+    if (!gardenStarted || !renderer) return;
+
+    animationFrame = requestAnimationFrame(animateGarden);
+
+    gardenTime += 0.012;
+
+    // Gentle flower movement
     flowers.forEach(function (flower) {
 
-      const opacity = Math.min(
-        1,
-        Math.max(0, (elapsed - 1.8 - flower.delay) * 1.5)
+      const sway = Math.sin(
+        gardenTime * flower.speed + flower.phase
       );
 
-      if (opacity > 0) {
-        drawFlower(flower, opacity);
-      }
+      flower.group.rotation.z = sway * 0.045;
+
+      flower.head.rotation.z = sway * 0.08;
+
+      flower.head.position.y =
+        flower.originalY + Math.sin(
+          gardenTime * 1.5 + flower.phase
+        ) * 0.025;
     });
 
-    if (elapsed > 4.1) {
-      drawSparkles(elapsed);
+    // Floating fireflies
+    fireflies.forEach(function (firefly) {
+
+      const phase = gardenTime + firefly.phase;
+
+      firefly.mesh.position.x =
+        firefly.origin.x + Math.sin(phase) * 0.35;
+
+      firefly.mesh.position.y =
+        firefly.origin.y + Math.sin(phase * 1.4) * 0.25;
+
+      firefly.mesh.position.z =
+        firefly.origin.z + Math.cos(phase) * 0.25;
+    });
+
+    // Twinkling stars
+    stars.forEach(function (star) {
+
+      star.mesh.material.opacity =
+        0.45 + Math.sin(
+          gardenTime * 2 + star.phase
+        ) * 0.4;
+
+      star.mesh.material.transparent = true;
+    });
+
+    // Sunset slowly transitions into a night sky
+    const nightProgress = Math.max(
+      0,
+      Math.min(1, (gardenTime - 20) / 35)
+    );
+
+    const sunsetColor = new THREE.Color("#f4a77c");
+    const nightColor = new THREE.Color("#11182f");
+
+    sky.copy(sunsetColor).lerp(
+      nightColor,
+      nightProgress
+    );
+
+    scene.fog.color.copy(sky);
+
+    // Sun slowly lowers
+    if (sun) {
+      sun.position.y = 5.5 - nightProgress * 3.5;
+
+      sun.material.color.set(
+        nightProgress > 0.75 ? "#e5d9ff" : "#ffcf8c"
+      );
     }
 
-    if (elapsed < 5.6) {
-      requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  }
+
+  // ==========================================
+  // START GARDEN
+  // ==========================================
+
+  function startGarden() {
+
+    if (gardenStarted) return;
+
+    if (gardenLoading) {
+      gardenLoading.style.display = "block";
+      gardenLoading.style.opacity = "1";
+      gardenLoading.textContent = "Your little garden is waking up…";
     }
+
+    const success = buildGarden();
+
+    if (!success) return;
+
+    gardenStarted = true;
+
+    animateGarden();
+
+    // Hide loading message after the garden appears
+    setTimeout(function () {
+
+      if (gardenLoading) {
+        gardenLoading.style.opacity = "0";
+
+        setTimeout(function () {
+          gardenLoading.style.display = "none";
+        }, 500);
+      }
+
+    }, 1400);
   }
 
-  // Start the tree only once
-  function startTree() {
+  // ==========================================
+  // BIRTHDAY BUTTON
+  // ==========================================
 
-    if (!canvas || !ctx || hasStarted) return;
+  if (beginBtn) {
 
-    hasStarted = true;
+    beginBtn.addEventListener("click", function () {
 
-    resizeCanvas();
-
-    animationStart = null;
-
-    requestAnimationFrame(animate);
-  }
-
-  // Birthday button
-  if (button) {
-    button.addEventListener("click", function () {
-
-      startTree();
+      startGarden();
 
       if (!musicStarted) {
 
         musicStarted = true;
 
-        music.play().then(function () {
-
-          console.log("Birthday music started!");
-
-        }).catch(function (error) {
+        music.play().catch(function (error) {
 
           musicStarted = false;
+
           console.error("Music playback failed:", error);
 
         });
-
       }
 
     });
   }
 
-  // =========================
+  // ==========================================
   // CHOPPER BIRTHDAY SEQUENCE
-  // =========================
+  // ==========================================
 
   const chopperDialogue = document.getElementById("chopperDialogue");
   const chopperText = document.getElementById("chopperText");
   const chopperNextBtn = document.getElementById("chopperNextBtn");
+
   const chopperCharacter = document.querySelector(".chopper-character");
 
   const birthdayCakeArea = document.getElementById("birthdayCakeArea");
   const blowCandlesBtn = document.getElementById("blowCandlesBtn");
+
   const chopperCelebration = document.getElementById("chopperCelebration");
   const cakePlaceholder = document.querySelector(".cake-placeholder");
 
@@ -357,7 +723,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let dialogueIndex = 0;
   let candlesBlownOut = false;
 
-  // Prepare the birthday sequence
+  // Hide cake until Chopper finishes speaking
   if (birthdayCakeArea) {
     birthdayCakeArea.hidden = true;
   }
@@ -370,7 +736,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (dialogueIndex < chopperMessages.length) {
 
-        chopperText.textContent = chopperMessages[dialogueIndex];
+        chopperText.textContent =
+          chopperMessages[dialogueIndex];
 
       } else {
 
@@ -384,22 +751,18 @@ document.addEventListener("DOMContentLoaded", function () {
             behavior: "smooth",
             block: "center"
           });
-
         }
 
         if (blowCandlesBtn) {
           blowCandlesBtn.hidden = false;
         }
-
       }
-
     });
-
   }
 
-  // =========================
+  // ==========================================
   // BLOW OUT THE CANDLES
-  // =========================
+  // ==========================================
 
   if (blowCandlesBtn) {
 
@@ -410,14 +773,14 @@ document.addEventListener("DOMContentLoaded", function () {
       candlesBlownOut = true;
 
       blowCandlesBtn.disabled = true;
-      blowCandlesBtn.textContent = "Candles blown out! ♡";
 
-      // Trigger smoke and cake sparkle
+      blowCandlesBtn.textContent =
+        "Candles blown out! ♡";
+
       if (cakePlaceholder) {
         cakePlaceholder.classList.add("candles-blown-out");
       }
 
-      // Give the smoke animation time to finish
       setTimeout(function () {
 
         if (birthdayCakeArea) {
@@ -432,64 +795,81 @@ document.addEventListener("DOMContentLoaded", function () {
             behavior: "smooth",
             block: "center"
           });
-
         }
 
-        // Give Chopper a little celebration animation
         if (chopperCharacter) {
 
           chopperCharacter.animate(
             [
-              { transform: "translateY(0) rotate(0deg)" },
-              { transform: "translateY(-14px) rotate(-3deg)" },
-              { transform: "translateY(0) rotate(3deg)" },
-              { transform: "translateY(-7px) rotate(0deg)" },
-              { transform: "translateY(0) rotate(0deg)" }
+              {
+                transform: "translateY(0) rotate(0deg)"
+              },
+              {
+                transform: "translateY(-14px) rotate(-3deg)"
+              },
+              {
+                transform: "translateY(0) rotate(3deg)"
+              },
+              {
+                transform: "translateY(-7px) rotate(0deg)"
+              },
+              {
+                transform: "translateY(0) rotate(0deg)"
+              }
             ],
             {
               duration: 900,
               easing: "ease-in-out"
             }
           );
-
         }
 
       }, 1500);
-
     });
-
   }
 
-  // =========================
+  // ==========================================
   // SCROLL REVEAL ANIMATION
-  // =========================
+  // ==========================================
 
-  const observer = new IntersectionObserver(
-    function (entries) {
+  const hiddenSections =
+    document.querySelectorAll(".section-hidden");
 
-      entries.forEach(function (entry) {
+  if ("IntersectionObserver" in window) {
 
-        if (entry.isIntersecting) {
+    const observer = new IntersectionObserver(
+      function (entries) {
 
-          entry.target.classList.add("section-visible");
+        entries.forEach(function (entry) {
 
-          observer.unobserve(entry.target);
-        }
-      });
+          if (entry.isIntersecting) {
 
-    },
-    { threshold: 0.12 }
-  );
+            entry.target.classList.add("section-visible");
 
-  document.querySelectorAll(".section-hidden").forEach(
-    function (section) {
+            observer.unobserve(entry.target);
+          }
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    hiddenSections.forEach(function (section) {
       observer.observe(section);
-    }
-  );
+    });
 
-  // =========================
+  } else {
+
+    hiddenSections.forEach(function (section) {
+      section.classList.add("section-visible");
+    });
+  }
+
+  // ==========================================
   // UPDATE FOOTER YEAR
-  // =========================
+  // ==========================================
 
   const year = document.getElementById("year");
 
