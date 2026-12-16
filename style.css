@@ -642,183 +642,213 @@ body {
 }
 
 /* =========================
-   SIMPLE BIRTHDAY CAKE
+   MULTILINGUAL BIRTHDAY CAKE
 ========================= */
 
-.cake-placeholder {
+.multilingual-cake {
   position: relative;
-  width: 230px;
-  height: 185px;
-  margin: 5px auto 25px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 154, 200, 0.12), transparent 70%);
   isolation: isolate;
+  width: min(100%, 560px);
+  min-height: 0;
+  height: auto;
+  margin: 28px auto 30px;
+  padding: 8px 8px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  border-radius: 0;
+  background: none;
 }
 
-/* Cake body */
+/* Remove the old CSS-drawn cake. */
 
-.cake-placeholder::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  bottom: 17px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 175px;
-  height: 75px;
-  border-radius: 12px 12px 19px 19px;
-  background: linear-gradient(90deg, #e9cbd5, #fff3f5 35%, #f6dce5 70%, #dfbac9);
-  box-shadow: 0 10px 20px rgba(0,0,0,.25), inset 0 -8px 12px rgba(179,113,139,.15);
+.multilingual-cake::before,
+.multilingual-cake::after {
+  content: none;
+  display: none;
 }
 
-/* Plain frosting and cake top */
+/* Five candles */
 
-.cake-placeholder::after {
-  content: "";
-  position: absolute;
+.text-cake-candles {
+  position: relative;
   z-index: 2;
-  bottom: 80px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 183px;
-  height: 29px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #fff9fb, #f5dce7);
-  box-shadow: 0 3px 8px rgba(0,0,0,.1), inset 0 -3px 5px rgba(224,161,187,.2);
+  width: 54%;
+  min-width: 190px;
+  height: 66px;
+  margin: 0 auto 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
 }
 
-/* Candles - fixed in place */
-
-.cake-placeholder span {
-  position: absolute;
-  z-index: 3;
-  bottom: 92px;
-  left: 50%;
-  transform: translateX(-50%);
+.text-cake-candle {
+  position: relative;
   display: block;
-  width: 150px;
-  height: 55px;
-  font-size: 0;
-
-  background:
-    linear-gradient(#ff9ac8, #ff9ac8) 33px 0 / 6px 55px no-repeat,
-    linear-gradient(#f4e6a8, #f4e6a8) 72px 0 / 6px 55px no-repeat,
-    linear-gradient(#ff9ac8, #ff9ac8) 111px 0 / 6px 55px no-repeat;
+  width: 9px;
+  height: 43px;
+  border-radius: 3px 3px 1px 1px;
+  background: repeating-linear-gradient(
+    135deg,
+    #ff9ac8 0 5px,
+    #fff0f6 5px 9px
+  );
+  box-shadow: 0 0 10px rgba(255, 154, 200, 0.18);
 }
 
-/* Outer flames */
+.text-cake-candle:nth-child(even) {
+  background: repeating-linear-gradient(
+    135deg,
+    #f3df91 0 5px,
+    #fff8d9 5px 9px
+  );
+}
 
-.cake-placeholder span::before {
+/* Candle flames */
+
+.text-cake-candle::before {
   content: "";
   position: absolute;
+  left: 50%;
   top: -17px;
-  left: 32px;
-  width: 8px;
+  width: 10px;
   height: 15px;
-  background: #ffbd59;
-  border-radius: 50%;
-  box-shadow: 39px 0 #ffbd59, 78px 0 #ffbd59;
+  transform: translateX(-50%);
   transform-origin: center bottom;
-  animation: flameFlicker 0.5s ease-in-out infinite alternate;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    #fff8c9 0 22%,
+    #ffd36b 45%,
+    #ff9c42 78%
+  );
+  filter: drop-shadow(0 0 5px rgba(255, 190, 91, 0.75));
+  animation: flameFlicker 0.55s ease-in-out infinite alternate;
 }
 
-/* Inner flames */
-
-.cake-placeholder span::after {
+.text-cake-candle::after {
   content: "";
   position: absolute;
-  top: -13px;
-  left: 34px;
-  width: 4px;
-  height: 9px;
-  background: #fff2b0;
+  left: 50%;
+  top: -12px;
+  width: 3px;
+  height: 7px;
+  transform: translateX(-50%);
   border-radius: 50%;
-  box-shadow: 39px 0 #fff2b0, 78px 0 #fff2b0;
-  transform-origin: center bottom;
-  animation: flameFlicker 0.5s ease-in-out infinite alternate;
+  background: #fff9d8;
 }
 
-/* Flame flicker */
+/* Text cake body */
+
+.text-cake {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 15px;
+  overflow: hidden;
+  border-radius: 12px 12px 24px 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 224, 239, 0.10),
+    rgba(255, 154, 200, 0.035)
+  );
+  box-shadow:
+    0 13px 28px rgba(0, 0, 0, 0.25),
+    inset 0 -1px 0 rgba(255, 210, 230, 0.25),
+    0 0 28px rgba(255, 120, 181, 0.10);
+}
+
+/* Individual language rows */
+
+.cake-row {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 1px auto;
+  padding: 2px 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  text-overflow: clip;
+  font-family: var(--sans);
+  font-size: clamp(9px, 1.55vw, 14px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #ffe8f3;
+  text-shadow:
+    0 0 5px rgba(255, 154, 200, 0.75),
+    0 0 12px rgba(191, 139, 255, 0.35);
+}
+
+/* Cake shape */
+
+.cake-row.row-1  { width: 48%; color: #ffd7eb; }
+.cake-row.row-2  { width: 54%; }
+.cake-row.row-3  { width: 60%; color: #d9caff; }
+.cake-row.row-4  { width: 66%; }
+.cake-row.row-5  { width: 72%; color: #ffd7eb; }
+.cake-row.row-6  { width: 78%; }
+.cake-row.row-7  { width: 84%; color: #d9caff; }
+.cake-row.row-8  { width: 90%; }
+.cake-row.row-9  { width: 94%; color: #ffd7eb; }
+.cake-row.row-10 { width: 97%; }
+.cake-row.row-11 { width: 100%; color: #d9caff; }
+.cake-row.row-12 { width: 100%; }
+.cake-row.row-13 { width: 100%; color: #ffd7eb; }
+.cake-row.row-14 { width: 100%; }
+.cake-row.row-15 { width: 100%; color: #d9caff; }
+
+/* Glow underneath the cake */
+
+.cake-glow {
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 8%;
+  bottom: -8px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(255, 120, 181, 0.22);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+/* Candle flame animation */
 
 @keyframes flameFlicker {
   from {
-    transform: scale(.9) rotate(-4deg);
-    opacity: .85;
+    transform: translateX(-50%) scale(0.9) rotate(-4deg);
+    opacity: 0.88;
   }
+
   to {
-    transform: scale(1.1) rotate(4deg);
+    transform: translateX(-50%) scale(1.08) rotate(4deg);
     opacity: 1;
   }
 }
 
-/* Remove flames after blowing */
+/* Extinguish all five flames */
 
-.cake-placeholder.candles-blown-out span::before,
-.cake-placeholder.candles-blown-out span::after {
-  display: none;
+.multilingual-cake.candles-blown-out .text-cake-candle::before,
+.multilingual-cake.candles-blown-out .text-cake-candle::after {
+  opacity: 0;
+  animation: none;
 }
 
-/* Smoke rising from all three candles */
-
-.cake-placeholder.candles-blown-out span::before {
-  display: block;
-  top: -17px;
-  left: 32px;
-  width: 8px;
-  height: 15px;
-
-  background: transparent;
-  border: 2px solid rgba(220, 215, 225, 0.7);
-  border-bottom: 0;
-  border-left: 0;
-  border-radius: 50%;
-
-  box-shadow:
-    39px 0 rgba(220, 215, 225, 0.7),
-    78px 0 rgba(220, 215, 225, 0.7);
-
-  animation: smokeRise 1.4s ease-out forwards;
-}
-
-.cake-placeholder.candles-blown-out span::after {
-  display: none;
-}
-
-@keyframes smokeRise {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(.7);
-  }
-
-  35% {
-    opacity: .8;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-32px) scale(1.4);
-  }
-}
-
-/* Cake sparkle */
-
-.cake-placeholder.candles-blown-out {
+.multilingual-cake.candles-blown-out {
   animation: cakeSparkle 1s ease-out;
 }
 
 @keyframes cakeSparkle {
-  0% {
-    filter: brightness(1);
-  }
-  45% {
-    filter: brightness(1.5);
-  }
-  100% {
-    filter: brightness(1);
-  }
+  0% { filter: brightness(1); }
+  45% { filter: brightness(1.5); }
+  100% { filter: brightness(1); }
 }
 
 .birthday-cake-area .primary-btn {
@@ -1056,6 +1086,73 @@ body {
   .top-date {
     font-size: 8px;
   }
+
+  .multilingual-cake {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .cake-row {
+    font-size: clamp(8px, 2.1vw, 13px);
+  }
+
+  .text-cake-candles {
+    min-width: 165px;
+  }
+}
+
+/* =========================
+   STRAWBERRY DECORATIONS
+========================= */
+
+/* Small strawberries along the cake rows */
+
+.cake-row.row-4::before,
+.cake-row.row-9::after,
+.cake-row.row-12::before,
+.cake-row.row-14::after {
+  content: "🍓";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--sans);
+  font-size: clamp(11px, 1.8vw, 16px);
+  line-height: 1;
+  filter: drop-shadow(0 0 5px rgba(255, 120, 181, 0.35));
+  pointer-events: none;
+}
+
+.cake-row.row-4::before,
+.cake-row.row-12::before {
+  left: 2px;
+}
+
+.cake-row.row-9::after,
+.cake-row.row-14::after {
+  right: 2px;
+}
+
+/* Strawberries beside the candles */
+
+.text-cake-candles::before,
+.text-cake-candles::after {
+  content: "🍓";
+  position: absolute;
+  bottom: -3px;
+  z-index: 3;
+  font-size: 15px;
+  line-height: 1;
+  filter: drop-shadow(0 0 5px rgba(255, 120, 181, 0.4));
+  pointer-events: none;
+}
+
+.text-cake-candles::before {
+  left: 4%;
+}
+
+.text-cake-candles::after {
+  right: 4%;
 }
 
 /* =========================
