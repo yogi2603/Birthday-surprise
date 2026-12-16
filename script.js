@@ -13,13 +13,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (scrollExploreBtn && memoriesSection) {
     scrollExploreBtn.addEventListener("click", function () {
-      memoriesSection.scrollIntoView({ behavior: "smooth" });
+      memoriesSection.scrollIntoView({
+        behavior: "smooth"
+      });
     });
   }
 
   if (scrollToNoteBtn && noteSection) {
     scrollToNoteBtn.addEventListener("click", function () {
-      noteSection.scrollIntoView({ behavior: "smooth" });
+      noteSection.scrollIntoView({
+        behavior: "smooth"
+      });
     });
   }
 
@@ -59,13 +63,20 @@ document.addEventListener("DOMContentLoaded", function () {
     flowers = [];
     sparkles = [];
 
-    const cx = width / 2;
-    const cy = height * 0.38;
-    const rx = Math.min(width * 0.35, 210);
-    const ry = Math.min(height * 0.30, 190);
+    // =========================
+    // GENERATE FULLER FLOWER CANOPY
+    // =========================
 
-    // Generate a fuller, denser flower canopy
-    for (let i = 0; i < 750; i++) {
+    const cx = width / 2;
+    const cy = height * 0.36;
+
+    // Expand the flower canopy to cover more branches
+    const rx = Math.min(width * 0.46, 290);
+    const ry = Math.min(height * 0.38, 245);
+
+    // Generate flowers across the expanded canopy
+    for (let i = 0; i < 700; i++) {
+
       let x, y;
 
       do {
@@ -79,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
       flowers.push({
         x: cx + x * rx,
         y: cy + y * ry,
-        size: 1.8 + Math.random() * 1.8,
+        size: 1.3 + Math.random() * 1.8,
         color: colors[Math.floor(Math.random() * colors.length)],
         delay: Math.random() * 1.6,
         angle: Math.random() * 6.28
@@ -262,7 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
       0
     );
 
-    // Draw flowers over the branches
     flowers.forEach(function (flower) {
 
       const opacity = Math.min(
@@ -402,12 +412,12 @@ document.addEventListener("DOMContentLoaded", function () {
       blowCandlesBtn.disabled = true;
       blowCandlesBtn.textContent = "Candles blown out! ♡";
 
-      // Trigger candle animation
+      // Trigger smoke and cake sparkle
       if (cakePlaceholder) {
         cakePlaceholder.classList.add("candles-blown-out");
       }
 
-      // Give the animation time to finish
+      // Give the smoke animation time to finish
       setTimeout(function () {
 
         if (birthdayCakeArea) {
